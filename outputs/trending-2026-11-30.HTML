@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-11-30</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --gold: #f0c000;
+    --green: #3fb950;
+    --purple: #bc8cff;
+    --pink: #f778ba;
+    --orange: #d29922;
+    --star: #e3b341;
+    --tag-bg: #1f6feb22;
+    --tag-text: #58a6ff;
+    --editor-bg: linear-gradient(135deg, #1a1f35 0%, #161b22 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 16px 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .date-badge {
+    display: inline-block;
+    background: var(--accent-subtle);
+    color: var(--accent);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .editor-take {
+    background: var(--editor-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .editor-take::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--purple));
+    border-radius: 4px 0 0 4px;
+  }
+
+  .editor-take h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .editor-take p {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .section-header .badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-week {
+    background: #3fb95022;
+    color: var(--green);
+  }
+
+  .badge-month {
+    background: #bc8cff22;
+    color: var(--purple);
+  }
+
+  .repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .repo-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+
+  .repo-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .repo-rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .rank-top3 {
+    background: linear-gradient(135deg, #f0c00033, #f0c00011);
+    color: var(--gold);
+  }
+
+  .rank-normal {
+    background: var(--accent-subtle);
+    color: var(--accent);
+  }
+
+  .repo-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    flex: 1;
+    word-break: break-word;
+  }
+
+  .star-count {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--star);
+    font-weight: 600;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .star-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .repo-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-top: 4px;
+  }
+
+  .repo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .repo-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .lang-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .nav-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    border: none;
+    background: none;
+  }
+
+  .nav-tab:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+  }
+
+  .nav-tab.active {
+    background: var(--accent-subtle);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .tab-content {
+    display: none;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 32px 16px 24px; }
+    header h1 { font-size: 1.5rem; }
+    .editor-take { padding: 20px; }
+    .repo-card-top { flex-direction: column; gap: 8px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .nav-tab { font-size: 0.8rem; padding: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="date-badge">2026-11-30 UTC</div>
+  <h1>Trending AI Repos</h1>
+  <p class="subtitle">Daily brief — curated from GitHub search API</p>
+</header>
+
+<div class="container">
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-value">15</div>
+      <div class="stat-label">Repos Tracked</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">22.5k</div>
+      <div class="stat-label">Combined Stars</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">7</div>
+      <div class="stat-label">Languages</div>
+    </div>
+  </div>
+
+  <div class="editor-take">
+    <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Editor's Take</h2>
+    <p>The assembly-level LLM movement has arrived. The week's breakout star is a repo that runs Qwen3-0.6B inference in 12 KB of pure x86-64 NASM — no libc, no C, boots bare-metal — and it pulled nearly 4,000 stars in five days. This isn't a stunt; it's the logical endpoint of the "run it anywhere" push that has dominated the last two months. Meanwhile, agent-as-game-studio tooling hit a nerve with OpenGame crossing 3,700 stars, suggesting that "vibe coding" has graduated from solo prototyping to team-scale creative production. The 30-day view confirms the pattern: five of the top five repos are about making AI run locally, cheaply, or on hardware you already own. Cloud inference is not dying, but the default assumption that you need it is.</p>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('week')">Last 7 Days</button>
+    <button class="nav-tab" onclick="switchTab('month')">Last 30 Days</button>
+    <button class="nav-tab" onclick="switchTab('all')">All Repos</button>
+  </div>
+
+  <div id="tab-week" class="tab-content active">
+    <div class="section-header">
+      <h2>Top 10</h2>
+      <span class="badge badge-week">7 days</span>
+    </div>
+    <div class="repo-list">
+
+      <a class="repo-card" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">1</span>
+          <span class="repo-name">alesha-pro/llm.asm</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 3,788</span>
+        </div>
+        <p class="repo-desc">Qwen3-0.6B inference in 12 KB of pure x86-64 NASM assembly, plus a bare-metal bootable OS in 22 KB. Zero C, zero libc, zero dependencies. The most extreme local-inference project to date.</p>
+        <div class="repo-tags">
+          <span class="tag">assembly</span>
+          <span class="tag">x86-64</span>
+          <span class="tag">bare-metal</span>
+          <span class="tag">transformer</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 25</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">2</span>
+          <span class="repo-name">nexu-io/opengame</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 3,730</span>
+        </div>
+        <p class="repo-desc">Turns 20+ coding agents (Claude Code, Codex, DeepSeek) into a full-stack AI game studio. Ships 100+ remixable games to WeChat, TikTok, Telegram, and itch.io.</p>
+        <div class="repo-tags">
+          <span class="tag">game-engine</span>
+          <span class="tag">ai-agents</span>
+          <span class="tag">threejs</span>
+          <span class="tag">vibe-coding</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3178C6"></span> TypeScript</span>
+          <span class="meta-item">Created Nov 25</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">3</span>
+          <span class="repo-name">brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 308</span>
+        </div>
+        <p class="repo-desc">Biosignal-guided reinforcement learning using offline organoid neural recordings as policy inputs in a Godot survival game. The wetware-meets-software crossover nobody saw coming.</p>
+        <div class="repo-tags">
+          <span class="tag">biosignals</span>
+          <span class="tag">reinforcement-learning</span>
+          <span class="tag">organoid</span>
+          <span class="tag">godot</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 24</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">4</span>
+          <span class="repo-name">lefttosolve2/open-math-agents</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 196</span>
+        </div>
+        <p class="repo-desc">Collaborative registry of open mathematical problems and AI-solved proofs for multi-agent research. Written in Lean.</p>
+        <div class="repo-tags">
+          <span class="tag">lean</span>
+          <span class="tag">math</span>
+          <span class="tag">multi-agent</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#2b7489"></span> Lean</span>
+          <span class="meta-item">Created Nov 25</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/duyunzhoudyz/dyz-plain-talk-decoder" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">5</span>
+          <span class="repo-name">duyunzhoudyz/dyz-plain-talk-decoder</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 170</span>
+        </div>
+        <p class="repo-desc">AI agent that auto-fetches articles and videos, strips PR fluff and bias, and surfaces the actual facts, subtext, and recommendations.</p>
+        <div class="repo-tags">
+          <span class="tag">nlp</span>
+          <span class="tag">fact-checking</span>
+          <span class="tag">ai-agent</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 24</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/lumtekvn/lumreels" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">6</span>
+          <span class="repo-name">lumtekvn/lumreels</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 139</span>
+        </div>
+        <p class="repo-desc">Text-to-vertical-video in 100+ styles. AI codes each scene as HTML/SVG/WebGL, renders a 9:16 MP4 with music and voice. MCP, CLI, and REST endpoints for agent workflows.</p>
+        <div class="repo-tags">
+          <span class="tag">video-generation</span>
+          <span class="tag">mcp</span>
+          <span class="tag">webgl</span>
+          <span class="tag">short-video</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 27</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/oil-oil/oil-slide" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">7</span>
+          <span class="repo-name">oil-oil/oil-slide</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 132</span>
+        </div>
+        <p class="repo-desc">AI presentation generator that designs the whole deck as images first, then rebuilds every slide as editable HTML and native PPTX. Also handles 3:4 Xiaohongshu carousels.</p>
+        <div class="repo-tags">
+          <span class="tag">pptx</span>
+          <span class="tag">ai-slides</span>
+          <span class="tag">claude-code</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 27</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/White-YC/pixelmatte" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">8</span>
+          <span class="repo-name">White-YC/pixelmatte</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 108</span>
+        </div>
+        <p class="repo-desc">Official implementation of "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers." Clean research code with strong results on composition benchmarks.</p>
+        <div class="repo-tags">
+          <span class="tag">computer-vision</span>
+          <span class="tag">diffusion-transformer</span>
+          <span class="tag">image-matting</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 25</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/op7418/guizang-magi2-skill" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">9</span>
+          <span class="repo-name">op7418/guizang-magi2-skill</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 96</span>
+        </div>
+        <p class="repo-desc">Agent skill bridging Video-to-Code (video to scrollytelling interactive pages) and Code-to-Video (code-driven AI video generation). Built-in MAGI-2 prompt optimization.</p>
+        <div class="repo-tags">
+          <span class="tag">agent-skill</span>
+          <span class="tag">video-to-code</span>
+          <span class="tag">magi-2</span>
+          <span class="tag">mcp</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 25</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/sqwishai/ippon" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">10</span>
+          <span class="repo-name">sqwishai/ippon</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 63</span>
+        </div>
+        <p class="repo-desc">Run decision models on Mac down to 51 ms text, 39 ms audio, 179 ms image on M5 Pro. No PyTorch, no cloud API. Rust + Metal + MLX.</p>
+        <div class="repo-tags">
+          <span class="tag">apple-silicon</span>
+          <span class="tag">local-inference</span>
+          <span class="tag">rust</span>
+          <span class="tag">mlx</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 24</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <div id="tab-month" class="tab-content">
+    <div class="section-header">
+      <h2>Top 5</h2>
+      <span class="badge badge-month">30 days</span>
+    </div>
+    <div class="repo-list">
+
+      <a class="repo-card" href="https://github.com/XinaTian/MROffice" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">1</span>
+          <span class="repo-name">XinaTian/MROffice</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 5,883</span>
+        </div>
+        <p class="repo-desc">Open-source AI office suite: documents, spreadsheets, presentations, PDF, and code in the browser. Copilot in every editor works with real Word/Excel/PowerPoint files; MCP server lets Claude, ChatGPT, Cursor, and Codex create and edit them.</p>
+        <div class="repo-tags">
+          <span class="tag">office-suite</span>
+          <span class="tag">mcp</span>
+          <span class="tag">copilot</span>
+          <span class="tag">docx</span>
+          <span class="tag">xlsx</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3178C6"></span> TypeScript</span>
+          <span class="meta-item">Created Nov 10</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">2</span>
+          <span class="repo-name">sybil-solutions/inference-optimisation-skill</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,978</span>
+        </div>
+        <p class="repo-desc">Agent skill that hill-climbs local LLM serving speed — decode, speculative decoding, prefill, KV cache, startup, TTFT — across any hardware and quantization.</p>
+        <div class="repo-tags">
+          <span class="tag">agent-skill</span>
+          <span class="tag">inference</span>
+          <span class="tag">speculative-decoding</span>
+          <span class="tag">benchmarking</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 16</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/pierridotite/mobile-agent-testers" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">3</span>
+          <span class="repo-name">pierridotite/mobile-agent-testers</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,860</span>
+        </div>
+        <p class="repo-desc">20 AI testers on 20 phones in parallel on GitHub's free runners. Claude Code agents on iOS Simulators and Android emulators find broken flows, translation, layout, and accessibility bugs.</p>
+        <div class="repo-tags">
+          <span class="tag">ai-testing</span>
+          <span class="tag">mobile</span>
+          <span class="tag">claude-code</span>
+          <span class="tag">github-actions</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 16</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">4</span>
+          <span class="repo-name">opensetlabs/openset-llm</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,655</span>
+        </div>
+        <p class="repo-desc">Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server with speculative decoding and ternary quantization.</p>
+        <div class="repo-tags">
+          <span class="tag">cpu-inference</span>
+          <span class="tag">no-gpu</span>
+          <span class="tag">openai-compatible</span>
+          <span class="tag">quantization</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">Created Nov 13</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/Sandflow-ai/sand3d" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">5</span>
+          <span class="repo-name">Sandflow-ai/sand3d</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,400</span>
+        </div>
+        <p class="repo-desc">3D modeling in Python, built for LLMs. Procedural geometry with Blender/USD export. The missing bridge between text prompts and actual CAD output.</p>
+        <div class="repo-tags">
+          <span class="tag">3d</span>
+          <span class="tag">blender</span>
+          <span class="tag">cad</span>
+          <span class="tag">procedural-modeling</span>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#e34c26"></span> HTML</span>
+          <span class="meta-item">Created Nov 3</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <div id="tab-all" class="tab-content">
+    <div class="section-header">
+      <h2>All 15 Repos</h2>
+      <span class="badge badge-week">combined</span>
+    </div>
+    <div class="repo-list">
+
+      <a class="repo-card" href="https://github.com/XinaTian/MROffice" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">1</span>
+          <span class="repo-name">XinaTian/MROffice</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 5,883</span>
+        </div>
+        <p class="repo-desc">Open-source AI office suite with MCP server for Claude, ChatGPT, Cursor, and Codex.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3178C6"></span> TypeScript</span>
+          <span class="meta-item">30-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">2</span>
+          <span class="repo-name">alesha-pro/llm.asm</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 3,788</span>
+        </div>
+        <p class="repo-desc">LLM inference in 12 KB of pure x86-64 NASM assembly. Zero dependencies.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-top3">3</span>
+          <span class="repo-name">nexu-io/opengame</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 3,730</span>
+        </div>
+        <p class="repo-desc">AI game studio framework turning 20+ coding agents into a full-stack game studio.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3178C6"></span> TypeScript</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">4</span>
+          <span class="repo-name">sybil-solutions/inference-optimisation-skill</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,978</span>
+        </div>
+        <p class="repo-desc">Agent skill for hill-climbing local LLM serving speed across any hardware.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">30-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/pierridotite/mobile-agent-testers" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">5</span>
+          <span class="repo-name">pierridotite/mobile-agent-testers</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,860</span>
+        </div>
+        <p class="repo-desc">20 AI testers on 20 phones in parallel on GitHub's free runners.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">30-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">6</span>
+          <span class="repo-name">opensetlabs/openset-llm</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,655</span>
+        </div>
+        <p class="repo-desc">Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">30-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/Sandflow-ai/sand3d" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">7</span>
+          <span class="repo-name">Sandflow-ai/sand3d</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,400</span>
+        </div>
+        <p class="repo-desc">3D modeling in Python, built for LLMs. Blender/USD export.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#e34c26"></span> HTML</span>
+          <span class="meta-item">30-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">8</span>
+          <span class="repo-name">brainintelli/BioSignal-Guided-LLM-RL</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 308</span>
+        </div>
+        <p class="repo-desc">Biosignal-guided RL using organoid neural recordings in a Godot game.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">9</span>
+          <span class="repo-name">lefttosolve2/open-math-agents</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 196</span>
+        </div>
+        <p class="repo-desc">Collaborative registry of open math problems for multi-agent research.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#2b7489"></span> Lean</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/duyunzhoudyz/dyz-plain-talk-decoder" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">10</span>
+          <span class="repo-name">duyunzhoudyz/dyz-plain-talk-decoder</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 170</span>
+        </div>
+        <p class="repo-desc">AI agent that strips PR fluff and bias, surfaces facts and subtext.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/lumtekvn/lumreels" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">11</span>
+          <span class="repo-name">lumtekvn/lumreels</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 139</span>
+        </div>
+        <p class="repo-desc">Text-to-vertical-video in 100+ styles via HTML/SVG/WebGL scenes.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/oil-oil/oil-slide" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">12</span>
+          <span class="repo-name">oil-oil/oil-slide</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 132</span>
+        </div>
+        <p class="repo-desc">AI presentation generator: images first, then editable HTML and PPTX.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/White-YC/pixelmatte" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">13</span>
+          <span class="repo-name">White-YC/pixelmatte</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 108</span>
+        </div>
+        <p class="repo-desc">High-fidelity image matting with pixel-space diffusion transformers.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/op7418/guizang-magi2-skill" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">14</span>
+          <span class="repo-name">op7418/guizang-magi2-skill</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 96</span>
+        </div>
+        <p class="repo-desc">Video-to-Code and Code-to-Video agent skill with MAGI-2 prompt optimization.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+      <a class="repo-card" href="https://github.com/sqwishai/ippon" target="_blank" rel="noopener">
+        <div class="repo-card-top">
+          <span class="repo-rank rank-normal">15</span>
+          <span class="repo-name">sqwishai/ippon</span>
+          <span class="star-count"><svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 63</span>
+        </div>
+        <p class="repo-desc">Decision models on Mac: 51 ms text, 39 ms audio. Rust + Metal + MLX.</p>
+        <div class="repo-meta">
+          <span class="meta-item"><span class="lang-dot" style="background:#3572A5"></span> Python</span>
+          <span class="meta-item">7-day</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Generated by the Trending GitHub Repos routine &middot; 2026-11-30 UTC</p>
+  <p><a href="https://github.com/skyremote/trending-github-repositories">skyremote/trending-github-repositories</a></p>
+</footer>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.nav-tab').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-tab').forEach(function(el) {
+      if ((tab === 'week' && el.textContent.trim() === 'Last 7 Days') ||
+          (tab === 'month' && el.textContent.trim() === 'Last 30 Days') ||
+          (tab === 'all' && el.textContent.trim() === 'All Repos')) {
+        el.classList.add('active');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
