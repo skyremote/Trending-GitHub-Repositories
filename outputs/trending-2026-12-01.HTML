@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-01</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --star: #e3b341;
+    --badge-7d: #238636;
+    --badge-30d: #6e40c9;
+    --editor-bg: #1a1f2b;
+    --editor-border: #2d3748;
+    --tag-bg: #21262d;
+    --tag-text: #c9d1d9;
+    --rank-color: #30363d;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f3f4f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --accent: #0969da;
+      --accent-subtle: #0969da11;
+      --star: #bf8700;
+      --badge-7d: #1a7f37;
+      --badge-30d: #8250df;
+      --editor-bg: #f0f4f8;
+      --editor-border: #d0d7de;
+      --tag-bg: #eef1f4;
+      --tag-text: #57606a;
+      --rank-color: #d0d7de;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 16px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    padding: 40px 16px 32px;
+  }
+  header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  header .date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .editor-take {
+    background: var(--editor-bg);
+    border: 1px solid var(--editor-border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .editor-take::before {
+    content: "Editor's Take";
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .editor-take p {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 32px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-7d { background: var(--badge-7d); }
+  .badge-30d { background: var(--badge-30d); }
+  .repo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .repo-card {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 14px;
+    align-items: start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .repo-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+  }
+  .rank {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--rank-color);
+    text-align: center;
+    padding-top: 2px;
+  }
+  .repo-card:hover .rank {
+    color: var(--accent);
+  }
+  .repo-info h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    word-break: break-word;
+  }
+  .repo-info h3 .owner {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .repo-info h3 .name {
+    color: var(--accent);
+  }
+  .repo-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--star);
+    padding-top: 2px;
+  }
+  .stars svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--star);
+  }
+  footer {
+    text-align: center;
+    padding: 40px 16px 24px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  @media (max-width: 600px) {
+    .repo-card {
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+    }
+    .stars {
+      grid-column: 2;
+      padding-top: 0;
+    }
+    header { padding: 24px 0 20px; }
+    header h1 { font-size: 1.35rem; }
+    .editor-take { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Trending AI Repos</h1>
+    <div class="date">December 1, 2026</div>
+  </header>
+
+  <div class="editor-take">
+    <p>The agent-skills category has gone institutional. Jane Street's open-source drop leads the month at nearly 13,000 stars, confirming that serious engineering organizations now treat agent tooling as shared infrastructure rather than proprietary advantage. Meanwhile, the week's standout — LLM inference in 12 KB of raw x86-64 assembly — is the inverse signal: a solo demonstration that model execution does not require the multi-gigabyte runtimes everyone ships. Between those two poles, the pattern is clear. Agent skills and local inference are converging into one stack, and the repos getting traction are the ones that close the gap between "runs on my machine" and "useful to my team." Security tooling for model files and anti-slop design linters are the kind of infrastructure that only appears once a platform has real users doing real work. The hype phase is behind us; the plumbing phase is here.</p>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <span class="badge badge-7d">Last 7 days</span>
+  </div>
+  <ol class="repo-list">
+    <li>
+      <a class="repo-card" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">
+        <div class="rank">1</div>
+        <div class="repo-info">
+          <h3><span class="owner">alesha-pro /</span> <span class="name">llm.asm</span></h3>
+          <div class="repo-desc">Qwen3-0.6B inference in 12 KB, a bootable OS in 22 KB, and a Mini-GPT trainer with a live Braille TUI in 32 KB — all in pure x86-64 NASM assembly. A proof that LLM inference can fit in less space than a favicon.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 4,274</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">
+        <div class="rank">2</div>
+        <div class="repo-info">
+          <h3><span class="owner">nexu-io /</span> <span class="name">opengame</span></h3>
+          <div class="repo-desc">Game agent framework wiring Unity and Unreal to 20+ coding agents (Claude Code, Codex, DeepSeek). Ships 100+ game templates and positions itself as the "ship your first $100K game with AI" starter kit.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 4,203</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/Moh4696/inkworks-skill" target="_blank" rel="noopener">
+        <div class="rank">3</div>
+        <div class="repo-info">
+          <h3><span class="owner">Moh4696 /</span> <span class="name">inkworks-skill</span></h3>
+          <div class="repo-desc">Agent skill that turns text descriptions into interactive 3D engineering-style diagrams. A clean example of skills as domain-specific rendering engines.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 701</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/eelbaz/Recursive-Self-Improving-Loopers" target="_blank" rel="noopener">
+        <div class="rank">4</div>
+        <div class="repo-info">
+          <h3><span class="owner">eelbaz /</span> <span class="name">Recursive-Self-Improving-Loopers</span></h3>
+          <div class="repo-desc">Autonomous multi-generation recursive self-improvement with Banach fixed-point alignment for looped Mixture-of-Experts training. Ambitious research code, not production tooling.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 630</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/Robbyant/lingbot-map-v2" target="_blank" rel="noopener">
+        <div class="rank">5</div>
+        <div class="repo-info">
+          <h3><span class="owner">Robbyant /</span> <span class="name">lingbot-map-v2</span></h3>
+          <div class="repo-desc">LingBot-Map 2.0: a geometric streaming base model for 3D vision, reconstruction, and SLAM. The spatial-AI thread continues to build quietly.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 578</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/Root0ne/gguf-radar" target="_blank" rel="noopener">
+        <div class="rank">6</div>
+        <div class="repo-info">
+          <h3><span class="owner">Root0ne /</span> <span class="name">gguf-radar</span></h3>
+          <div class="repo-desc">Static analyzer that checks GGUF model files for hidden malware and poisoned chat templates without executing them, then builds clean copies. Supply-chain security for the model layer.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 527</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener">
+        <div class="rank">7</div>
+        <div class="repo-info">
+          <h3><span class="owner">mocasus /</span> <span class="name">unprompted</span></h3>
+          <div class="repo-desc">Anti-slop web design skill with rules, reference tokens, and an automated UI linter for AI coding agents. The first serious attempt at enforcing taste in agent-generated UIs.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 470</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/forguse/ref-to-pptx-skill" target="_blank" rel="noopener">
+        <div class="rank">8</div>
+        <div class="repo-info">
+          <h3><span class="owner">forguse /</span> <span class="name">ref-to-pptx-skill</span></h3>
+          <div class="repo-desc">Agent skill that decomposes visual reference images into editable PowerPoint decks. Useful for anyone who screenshots a design and wants slides, not a mockup.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 436</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/open-embodied/deephand" target="_blank" rel="noopener">
+        <div class="rank">9</div>
+        <div class="repo-info">
+          <h3><span class="owner">open-embodied /</span> <span class="name">deephand</span></h3>
+          <div class="repo-desc">Open-source tactile dexterous hand (UCLA RoMeLa MIDAS Hand replica) with direct-drive actuation, 283 tri-axis tactile sensors, and a full software stack. Hardware-AI crossover for humanoid robotics.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 436</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/51bodila/Gemini-TradingAgents" target="_blank" rel="noopener">
+        <div class="rank">10</div>
+        <div class="repo-info">
+          <h3><span class="owner">51bodila /</span> <span class="name">Gemini-TradingAgents</span></h3>
+          <div class="repo-desc">Multi-agent trading system built on Gemini models. Minimal documentation so far, but the star velocity suggests the finance-agent crowd found it useful.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 341</div>
+      </a>
+    </li>
+  </ol>
+
+  <div class="section-header">
+    <h2>Top 5</h2>
+    <span class="badge badge-30d">Last 30 days</span>
+  </div>
+  <ol class="repo-list">
+    <li>
+      <a class="repo-card" href="https://github.com/janestreet/agent_skills" target="_blank" rel="noopener">
+        <div class="rank">1</div>
+        <div class="repo-info">
+          <h3><span class="owner">janestreet /</span> <span class="name">agent_skills</span></h3>
+          <div class="repo-desc">Jane Street's open-sourced agent skills library. When a quant trading firm publishes its agent tooling, the signal is that internal agent infrastructure has matured past the experimental phase.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 12,831</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/KKKKhazix/agent-autoloop" target="_blank" rel="noopener">
+        <div class="rank">2</div>
+        <div class="repo-info">
+          <h3><span class="owner">KKKKhazix /</span> <span class="name">agent-autoloop</span></h3>
+          <div class="repo-desc">A background agent loop that autonomously picks up tasks and follows through, only surfacing when it needs a human decision. The Chinese-language README has not slowed English-speaking adoption.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 6,935</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/simplexai-labs/linger" target="_blank" rel="noopener">
+        <div class="rank">3</div>
+        <div class="repo-info">
+          <h3><span class="owner">simplexai-labs /</span> <span class="name">linger</span></h3>
+          <div class="repo-desc">Open-source personal agent that runs fully on your PC. The pitch — breaking Big Tech's grip on AI by keeping everything local — is resonating with the privacy-first crowd.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 5,622</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/shanselman/gputaskman" target="_blank" rel="noopener">
+        <div class="rank">4</div>
+        <div class="repo-info">
+          <h3><span class="owner">shanselman /</span> <span class="name">gputaskman</span></h3>
+          <div class="repo-desc">GPU task manager for Windows, Linux, and WSL showing per-process VRAM, GPU activity, and LLM model/KV-cache insights across NVIDIA, AMD, and Intel. The observability tool that GPU-bound developers did not know they needed.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 3,955</div>
+      </a>
+    </li>
+    <li>
+      <a class="repo-card" href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">
+        <div class="rank">5</div>
+        <div class="repo-info">
+          <h3><span class="owner">sybil-solutions /</span> <span class="name">inference-optimisation-skill</span></h3>
+          <div class="repo-desc">Agent skill that hill-climbs local LLM serving speed — decode throughput, speculative decoding, prefill, KV cache, startup time, TTFT — across any hardware and quantization. Pairs well with CPU-inference runtimes.</div>
+        </div>
+        <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 3,004</div>
+      </a>
+    </li>
+  </ol>
+
+  <footer>
+    Generated by the Trending GitHub Repos routine on 2026-12-01.
+  </footer>
+</div>
+</body>
+</html>
