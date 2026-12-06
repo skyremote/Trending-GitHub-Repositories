@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-06</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --gold: #f0c674;
+    --green: #3fb950;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --red: #f85149;
+    --tag-bg: rgba(88, 166, 255, 0.1);
+    --tag-border: rgba(88, 166, 255, 0.3);
+    --gradient-start: #58a6ff;
+    --gradient-end: #bc8cff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f8fa;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f3f4f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --accent: #0969da;
+      --accent-glow: rgba(9, 105, 218, 0.1);
+      --gold: #9a6700;
+      --green: #1a7f37;
+      --orange: #9a6700;
+      --purple: #8250df;
+      --red: #cf222e;
+      --tag-bg: rgba(9, 105, 218, 0.08);
+      --tag-border: rgba(9, 105, 218, 0.25);
+      --gradient-start: #0969da;
+      --gradient-end: #8250df;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --gold: #f0c674;
+    --green: #3fb950;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --red: #f85149;
+    --tag-bg: rgba(88, 166, 255, 0.1);
+    --tag-border: rgba(88, 166, 255, 0.3);
+    --gradient-start: #58a6ff;
+    --gradient-end: #bc8cff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 16px 32px;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    border-radius: 2px;
+  }
+
+  .date-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .editors-take {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .editors-take::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  }
+
+  .editors-take h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .editors-take h2::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .editors-take p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .section-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    color: var(--accent);
+  }
+
+  .repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .repo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 16px;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .repo-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+
+  .rank {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 2px;
+  }
+
+  .rank.top-3 { color: var(--gold); }
+
+  .repo-info { min-width: 0; }
+
+  .repo-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    word-break: break-word;
+  }
+
+  .repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 6px 0 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .stars svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--gold);
+  }
+
+  .repo-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 100;
+    transition: background 0.15s;
+  }
+
+  .theme-toggle:hover {
+    background: var(--bg-card-hover);
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 24px; }
+    .repo-card { grid-template-columns: 28px 1fr; gap: 12px; padding: 16px; }
+    .rank { font-size: 16px; }
+    .repo-name { font-size: 15px; }
+    .editors-take { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">&#9790;</button>
+
+<div class="container">
+  <header>
+    <div class="date-badge">2026-12-06 UTC</div>
+    <h1>Trending AI Repositories</h1>
+    <p class="subtitle">Curated daily from GitHub search data</p>
+  </header>
+
+  <section class="editors-take">
+    <h2>Editor's Take</h2>
+    <p>The agent ecosystem is splitting into two layers: plumbing and verticalization. This week's standout, a Blender MCP addon at 1,100 stars in two days, proves that the winning move is no longer building another generic agent framework — it is wiring agents into a specific professional tool where the context is already structured. Meanwhile, the mid-tier is dominated by infrastructure that makes agents observable and accountable: shadow testing, event hooks, three-strikes accountability, and team-level usage ledgers. The implication is clear — anyone still shipping agents without an audit trail is building last month's product. At the 30-day horizon, mobile device testing at scale (3,700 stars) and an open-source team chat with native agent participation (2,200 stars) signal that agents are leaving the terminal and entering the workplace literally: on phones, in group chat, as colleagues with seats.</p>
+  </section>
+
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <span class="section-badge">Last 7 days</span>
+  </div>
+
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/okimesem1983/blender-ai-mcp-addon" target="_blank" rel="noopener">
+      <div class="rank top-3">1</div>
+      <div class="repo-info">
+        <div class="repo-name">okimesem1983/blender-ai-mcp-addon</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 1,110</span>
+        </div>
+        <div class="repo-desc">AI assistant and MCP server for Blender with visual chat, scene manipulation tools, and multi-agent workflows. Works across ChatGPT, Claude, and local models. The vertical-integration play that generic agent wrappers keep losing to.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/846652073ab-eng/agent-event-hooks" target="_blank" rel="noopener">
+      <div class="rank top-3">2</div>
+      <div class="repo-info">
+        <div class="repo-name">846652073ab-eng/agent-event-hooks</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 84</span>
+        </div>
+        <div class="repo-desc">Event middleware for AI coding agents: hooks, guardrails, deferred triggers, and refusal folding. Addresses the growing need to intercept and audit agent actions before they hit production.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/DicSeek/gemlatch" target="_blank" rel="noopener">
+      <div class="rank top-3">3</div>
+      <div class="repo-info">
+        <div class="repo-name">DicSeek/gemlatch</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 63</span>
+        </div>
+        <div class="repo-desc">Turns Gemini Web into a local coding agent or zero-token-cost subagent for Claude Code and Cursor. A pragmatic bridge for teams that want to mix model providers without managing API keys.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/Horace-Maxwell/factpack" target="_blank" rel="noopener">
+      <div class="rank">4</div>
+      <div class="repo-info">
+        <div class="repo-name">Horace-Maxwell/factpack</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 59</span>
+        </div>
+        <div class="repo-desc">Personal daily news briefing agent that reads 400+ sources overnight and delivers one fact-checked summary. The "agent as overnight intern" pattern applied to news consumption.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/PROROBLOX43/roblox-devkit-ai" target="_blank" rel="noopener">
+      <div class="rank">5</div>
+      <div class="repo-info">
+        <div class="repo-name">PROROBLOX43/roblox-devkit-ai</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 54</span>
+        </div>
+        <div class="repo-desc">Claude Code toolkit for building Roblox games: 19 skills, 15 agents, a Luau safety hook, and a local MCP server with Studio integration. Another vertical-first play, this time targeting game development.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/BoxiBoxi/seo-turbo" target="_blank" rel="noopener">
+      <div class="rank">6</div>
+      <div class="repo-info">
+        <div class="repo-name">BoxiBoxi/seo-turbo</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 53</span>
+        </div>
+        <div class="repo-desc">SEO skills for Claude Code: audit, fix, and publish with real Google data and one-step Cloudflare publishing. Useful for teams that treat SEO as a code review step rather than an afterthought.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/yaojingang/boss-ai" target="_blank" rel="noopener">
+      <div class="rank">7</div>
+      <div class="repo-info">
+        <div class="repo-name">yaojingang/boss-ai</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 53</span>
+        </div>
+        <div class="repo-desc">Team AI workbench and OKR manager that aggregates usage, tasks, and output across Codex and Claude Code. Daily reports, value assessment, Git/skill/agent integration. The first credible attempt at managing AI-team overhead.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/svetlovtech/capsa" target="_blank" rel="noopener">
+      <div class="rank">8</div>
+      <div class="repo-info">
+        <div class="repo-name">svetlovtech/capsa</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 46</span>
+        </div>
+        <div class="repo-desc">Memory and knowledge base for AI agents using OKF markdown bundles on a HelixDB server, exposed over MCP. Tackles the persistent-memory gap that most agent setups ignore.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/ArjunKheni/autonomous-software-agency" target="_blank" rel="noopener">
+      <div class="rank">9</div>
+      <div class="repo-info">
+        <div class="repo-name">ArjunKheni/autonomous-software-agency</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 43</span>
+        </div>
+        <div class="repo-desc">Multi-agent software agency with accountability: three strikes and an agent gets replaced. 749 spec-to-deploy test cases. Interesting not for the metaphor but for the enforceable contract pattern.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/vladduucckk/shadow-agent" target="_blank" rel="noopener">
+      <div class="rank">10</div>
+      <div class="repo-info">
+        <div class="repo-name">vladduucckk/shadow-agent</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 39</span>
+        </div>
+        <div class="repo-desc">Shadow-mode comparison for AI agents: run a candidate preset alongside production without side effects and diff the results. The canary-deployment pattern, adapted for agents.</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-header">
+    <h2>Top 5</h2>
+    <span class="section-badge">Last 30 days</span>
+  </div>
+
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/pierridotite/mobile-agent-testers" target="_blank" rel="noopener">
+      <div class="rank top-3">1</div>
+      <div class="repo-info">
+        <div class="repo-name">pierridotite/mobile-agent-testers</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 3,722</span>
+        </div>
+        <div class="repo-desc">20 AI testers on 20 phones, in parallel, on GitHub's free runners. Claude Code agents driving iOS Simulators and Android emulators. The most practical proof yet that agents can replace manual QA at scale.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/agentes-chat/agentes-chat" target="_blank" rel="noopener">
+      <div class="rank top-3">2</div>
+      <div class="repo-info">
+        <div class="repo-name">agentes-chat/agentes-chat</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,213</span>
+        </div>
+        <div class="repo-desc">Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on your infrastructure. The "agent as teammate" idea finally has a credible chat runtime.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/Dodaios/ste80-humanizer" target="_blank" rel="noopener">
+      <div class="rank top-3">3</div>
+      <div class="repo-info">
+        <div class="repo-name">Dodaios/ste80-humanizer</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 1,291</span>
+        </div>
+        <div class="repo-desc">Agent skill that strips AI tells and rewrites text 80% toward ASD-STE100 (Simplified Technical English). Solves a real compliance need for aerospace, defense, and regulated industries.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/jackson-cmd/risk-aware-trading-agents" target="_blank" rel="noopener">
+      <div class="rank">4</div>
+      <div class="repo-info">
+        <div class="repo-name">jackson-cmd/risk-aware-trading-agents</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 536</span>
+        </div>
+        <div class="repo-desc">AI trading agents for US equities with news backtesting that cannot see the future. Includes a public LLM trading agent leaderboard. Notable for the no-lookahead-bias constraint.</div>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/ysunyang4/Nexus" target="_blank" rel="noopener">
+      <div class="rank">5</div>
+      <div class="repo-info">
+        <div class="repo-name">ysunyang4/Nexus</div>
+        <div class="repo-meta">
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 535</span>
+        </div>
+        <div class="repo-desc">Local runtime for AI agents with persistent execution, checkpoints, and rollback. Supports web AI, local LLMs, and MCP clients. Fills the gap between "run a script" and "run an operating system."</div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    Generated by the Trending GitHub Repos routine &mdash; 2026-12-06 UTC
+  </footer>
+</div>
+
+<script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    if (root.getAttribute('data-theme') === 'dark') {
+      root.setAttribute('data-theme', 'light');
+      btn.innerHTML = '&#9728;';
+    } else {
+      root.setAttribute('data-theme', 'dark');
+      btn.innerHTML = '&#9790;';
+    }
+    try { localStorage.setItem('theme', root.getAttribute('data-theme')); } catch(e) {}
+  }
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('themeBtn').innerHTML = saved === 'dark' ? '☾' : '☀';
+    }
+  } catch(e) {}
+</script>
+</body>
+</html>
