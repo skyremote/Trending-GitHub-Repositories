@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-08</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --star: #e3b341;
+    --tag-bg: #1f2a38;
+    --tag-text: #79c0ff;
+    --gradient-start: #58a6ff;
+    --gradient-end: #bc8cff;
+    --section-7d: #3fb950;
+    --section-30d: #d2a8ff;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f8fa;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f3f4f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --accent: #0969da;
+      --accent-glow: rgba(9, 105, 218, 0.1);
+      --star: #bf8700;
+      --tag-bg: #ddf4ff;
+      --tag-text: #0969da;
+      --gradient-start: #0969da;
+      --gradient-end: #8250df;
+      --section-7d: #1a7f37;
+      --section-30d: #8250df;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Noto Sans, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 16px 32px;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    border-radius: 2px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .date-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+
+  .editors-take {
+    margin: 32px 0;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .editors-take::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+  }
+
+  .editors-take h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .editors-take p {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-7d { background: var(--section-7d); }
+  .dot-30d { background: var(--section-30d); }
+
+  .section-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .section-header .count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: var(--tag-bg);
+  }
+
+  .repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .repo-card {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 16px;
+    align-items: start;
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .repo-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+
+  .rank {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: 2px;
+  }
+
+  .repo-card:nth-child(1) .rank { color: var(--star); }
+  .repo-card:nth-child(2) .rank { color: var(--text-muted); opacity: 0.9; }
+  .repo-card:nth-child(3) .rank { color: #cd7f32; }
+
+  .repo-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .repo-desc {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--star);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  .star-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 16px 32px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.5rem; }
+    .repo-card { grid-template-columns: 28px 1fr auto; padding: 14px; gap: 10px; }
+    .editors-take { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Trending AI Repos</h1>
+    <div class="date-badge">2026-12-08 UTC</div>
+  </header>
+
+  <section class="editors-take">
+    <h2>Editor's Take</h2>
+    <p>Three-dimensional creation tooling for AI agents dominated this week. <strong>sculta</strong> — a 1.2 MB pure-Rust headless Blender — pulled nearly 13,000 stars in six days, and three more Blender-focused repos followed it into the top ten. The pattern is clear: agents that can browse, code, and chat are table stakes; agents that can build geometry are the new frontier. Meanwhile, the month's biggest sleeper is <strong>llm.asm</strong>, a bare-metal UEFI system that boots a 35B model on a single RTX 3090 without Linux, CUDA, or any OS at all. If sculta says "agents need hands," llm.asm says "models don't need operating systems." Both claims were fringe six months ago.</p>
+  </section>
+
+  <div class="section-header">
+    <span class="dot dot-7d"></span>
+    <h2>Top 10 — Last 7 Days</h2>
+    <span class="count">Dec 1–8</span>
+  </div>
+
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">
+      <span class="rank">1</span>
+      <div class="repo-info">
+        <h3>wrong-nebula/sculta</h3>
+        <p class="repo-desc">A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents: B-rep modeling engine, CLI, and MCP server. The star velocity suggests pent-up demand for giving agents spatial reasoning they can act on.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        12,953
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">
+      <span class="rank">2</span>
+      <div class="repo-info">
+        <h3>HKUDS/Game-Anything</h3>
+        <p class="repo-desc">Turns any learning objective into a playable game. From HKUDS research lab; the most direct attempt yet at gamified AI education that actually generates the game, not just the content.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        2,659
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/EL4CTEO/rust-blender-mcp" target="_blank" rel="noopener">
+      <span class="rank">3</span>
+      <div class="repo-info">
+        <h3>EL4CTEO/rust-blender-mcp</h3>
+        <p class="repo-desc">Blender MCP rewritten in Rust for 20x faster tool calls. Part of the same 3D-for-agents wave as sculta, but takes the opposite approach: speed up the real Blender instead of replacing it.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        797
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/l0K1ngg/how-to-train-your-gpt-zh" target="_blank" rel="noopener">
+      <span class="rank">4</span>
+      <div class="repo-info">
+        <h3>l0K1ngg/how-to-train-your-gpt-zh</h3>
+        <p class="repo-desc">Full GPT from scratch in Chinese: tokenizer, attention, training, inference, LoRA/QLoRA/DPO fine-tuning, every line annotated. The Chinese-language ML education ecosystem continues to outpace English equivalents in production quality.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        579
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/liebridunin1973/meshmuse" target="_blank" rel="noopener">
+      <span class="rank">5</span>
+      <div class="repo-info">
+        <h3>liebridunin1973/meshmuse</h3>
+        <p class="repo-desc">AI assistant and MCP bridge for Blender: chat with a local or cloud model to build objects, materials, and lights. Third Blender-agent tool in this week's top ten.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        491
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener">
+      <span class="rank">6</span>
+      <div class="repo-info">
+        <h3>aporiafox/AI-Xue</h3>
+        <p class="repo-desc">Open-source AI textbook for Chinese high school curriculum, full Typst source and high-resolution PDF under CC BY-NC-SA 4.0. Signals that AI literacy is moving from elective to core curriculum.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        481
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/sai2fast/zword" target="_blank" rel="noopener">
+      <span class="rank">7</span>
+      <div class="repo-info">
+        <h3>sai2fast/zword</h3>
+        <p class="repo-desc">Reverse engineering engine built for AI agents: decompile entire binaries in seconds with every answer backed by source evidence. Gives coding agents a new capability — understanding compiled software.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        461
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/onuncapca1973/patchmind-free-api-for-blender" target="_blank" rel="noopener">
+      <span class="rank">8</span>
+      <div class="repo-info">
+        <h3>onuncapca1973/patchmind-free-api-for-blender</h3>
+        <p class="repo-desc">Free AI for Blender that edits only what you select: draw a region, pick faces, or click an object to retexture and restyle. The fourth Blender tool this week — 3D creative AI is having a moment.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        338
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/mrnote-ai/MRNote" target="_blank" rel="noopener">
+      <span class="rank">9</span>
+      <div class="repo-info">
+        <h3>mrnote-ai/MRNote</h3>
+        <p class="repo-desc">AI-native workspace combining writing, drawing, and more. Positioning itself as the open-source alternative to Notion plus Miro plus Office, with AI as the unifying layer.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        320
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/d3xvn/pawn" target="_blank" rel="noopener">
+      <span class="rank">10</span>
+      <div class="repo-info">
+        <h3>d3xvn/pawn</h3>
+        <p class="repo-desc">A 0.94M-parameter chess transformer that plays at 74.6% on DeepMind's puzzle benchmark without any search. Demonstrates that tiny transformers can internalize strategy, not just pattern-match.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        301
+      </span>
+    </a>
+
+  </div>
+
+  <div class="section-header">
+    <span class="dot dot-30d"></span>
+    <h2>Top 5 — Last 30 Days</h2>
+    <span class="count">Nov 8 – Dec 8</span>
+  </div>
+
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">
+      <span class="rank">1</span>
+      <div class="repo-info">
+        <h3>alesha-pro/llm.asm</h3>
+        <p class="repo-desc">Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in assembly. The most radical inference-stack rethink this year.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        6,598
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/XinaTian/MROffice" target="_blank" rel="noopener">
+      <span class="rank">2</span>
+      <div class="repo-info">
+        <h3>XinaTian/MROffice</h3>
+        <p class="repo-desc">Open-source editors closest to Microsoft Office, now merged into MRNote. The star count reflects genuine demand for a full productivity suite that isn't locked to a cloud subscription.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        5,100
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/pierridotite/mobile-agent-testers" target="_blank" rel="noopener">
+      <span class="rank">3</span>
+      <div class="repo-info">
+        <h3>pierridotite/mobile-agent-testers</h3>
+        <p class="repo-desc">Twenty AI testers on twenty different phones, in parallel, on GitHub's free runners. Claude Code agents driving iOS Simulators and Android emulators. Mobile QA is the next domain agents are absorbing.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        4,001
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">
+      <span class="rank">4</span>
+      <div class="repo-info">
+        <h3>opensetlabs/openset-llm</h3>
+        <p class="repo-desc">Fast local LLM inference on plain CPUs with no GPU and 8 GB of RAM. OpenAI-compatible server included. Lowers the hardware floor for local inference to essentially any modern laptop.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        3,565
+      </span>
+    </a>
+
+    <a class="repo-card" href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">
+      <span class="rank">5</span>
+      <div class="repo-info">
+        <h3>sybil-solutions/inference-optimisation-skill</h3>
+        <p class="repo-desc">Agent skill for hill-climbing local LLM serving speed across decode, speculative decoding, prefill, KV cache, and startup. The agent-skill-as-optimizer pattern applied to inference tuning.</p>
+      </div>
+      <span class="stars">
+        <svg class="star-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>
+        3,285
+      </span>
+    </a>
+
+  </div>
+
+  <footer>
+    Generated by the Trending GitHub Repos routine — 2026-12-08 UTC
+  </footer>
+</div>
+
+</body>
+</html>
