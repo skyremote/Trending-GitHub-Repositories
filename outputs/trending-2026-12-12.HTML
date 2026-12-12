@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-12</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-dim: #1f6feb;
+    --star: #e3b341;
+    --tag-bg: #1f2937;
+    --tag-text: #7ee787;
+    --badge-weekly: #238636;
+    --badge-monthly: #8957e5;
+    --gradient-start: #58a6ff;
+    --gradient-end: #bc8cff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  header .date {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .editors-take {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .editors-take::before {
+    content: "Editor's Take";
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .editors-take p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 8px;
+  }
+
+  .section-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: #fff;
+  }
+
+  .badge-weekly { background: var(--badge-weekly); }
+  .badge-monthly { background: var(--badge-monthly); }
+
+  .repo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .repo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+  }
+
+  .repo-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-dim);
+  }
+
+  .repo-rank {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+  }
+
+  .repo-content {
+    margin-left: 44px;
+  }
+
+  .repo-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .repo-title a {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .repo-title a:hover {
+    text-decoration: underline;
+  }
+
+  .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: var(--star);
+    font-weight: 600;
+  }
+
+  .stars svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--star);
+  }
+
+  .repo-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .lang-tag {
+    font-size: 0.78rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-weight: 500;
+  }
+
+  .forks {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .repo-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 16px 48px; }
+    header h1 { font-size: 1.5rem; }
+    .repo-rank { font-size: 1.2rem; }
+    .repo-content { margin-left: 36px; }
+    .repo-title a { font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Trending AI Repos</h1>
+    <div class="date">December 12, 2026 &middot; Weekly Brief</div>
+  </header>
+
+  <div class="editors-take">
+    <p>The week's headline is on-device inference breaking through physical limits it had no business breaking. A bare-metal AI OS written in assembly running a 35B-parameter model on a single consumer GPU, a sub-megapixel chess transformer that beats search-based engines, and a 35B model running offline on an 8&nbsp;GB iPhone all shipped in the same 30-day window. The implication: the "you need a cluster" assumption is crumbling faster than cloud providers can reprice their instances. Meanwhile, creative tooling is where agents are actually landing in production &mdash; Blender, audio, video clipping, UGC production &mdash; not in the enterprise dashboards the fundraising decks promised. Watch the MCP bridge pattern (GemBridge, meshmuse): it is becoming the standard glue layer between cloud AI clients and local environments, quietly replacing bespoke API wrappers.</p>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <span class="badge badge-weekly">Last 7 Days</span>
+  </div>
+
+  <ul class="repo-list">
+    <li class="repo-card">
+      <span class="repo-rank">1</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">HKUDS/Game-Anything</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 6,255</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">JavaScript</span>
+          <span class="forks">580 forks</span>
+        </div>
+        <p class="repo-desc">HKU research lab's gamified AI learning platform: turns any topic into a playable browser game with agentic AI. 580 forks in six days signals genuine traction, not star-farming.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">2</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/51bodila/all-uncensored-ai" target="_blank" rel="noopener">51bodila/all-uncensored-ai</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 5,146</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Python</span>
+          <span class="forks">503 forks</span>
+        </div>
+        <p class="repo-desc">Single-command setup for uncensored local AI. Auto-detects hardware, picks the best-ranked abliterated model, and runs it. The demand for unfiltered local inference keeps outpacing supply.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">3</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/liebridunin1973/meshmuse" target="_blank" rel="noopener">liebridunin1973/meshmuse</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 1,434</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Blender / MCP</span>
+          <span class="forks">22 forks</span>
+        </div>
+        <p class="repo-desc">AI assistant and MCP bridge for Blender. Chat with a local or cloud model that builds objects, materials, and lights in your scene. The MCP integration is what separates this from prior Blender-AI experiments.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">4</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener">erkamyaman/sleepytoken</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 956</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Rust</span>
+          <span class="forks">81 forks</span>
+        </div>
+        <p class="repo-desc">Spends leftover AI API tokens while you sleep, turning notes and ideas into working projects. A clever take on "use it or lose it" token pricing, targeting Claude Code and other agent CLIs.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">5</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/warpdotdev/open-factory-spec" target="_blank" rel="noopener">warpdotdev/open-factory-spec</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 745</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Specification</span>
+          <span class="forks">46 forks</span>
+        </div>
+        <p class="repo-desc">Warp's open, declarative specification for building software factories. The bet: standardize how AI agents assemble entire codebases, not just edit files.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">6</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/DominikScholz/walzer" target="_blank" rel="noopener">DominikScholz/walzer</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 721</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">TypeScript</span>
+          <span class="forks">61 forks</span>
+        </div>
+        <p class="repo-desc">"The three.js of audio": write songs in a few lines of JavaScript in a live editor, then play them in any app. AI-assisted composition with a minimal API. The analogy is earned.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">7</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/mingzi206-gh/GemBridge" target="_blank" rel="noopener">mingzi206-gh/GemBridge</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 393</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Python</span>
+          <span class="forks">47 forks</span>
+        </div>
+        <p class="repo-desc">Bridges Gemini Web and Claude Web to local repos over HTTPS. Native Remote MCP with OAuth 2.1 and LSP support. The MCP-bridge-to-local pattern is consolidating around repos like this.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">8</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/d3xvn/pawn" target="_blank" rel="noopener">d3xvn/pawn</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 364</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Python</span>
+          <span class="forks">37 forks</span>
+        </div>
+        <p class="repo-desc">A 0.94M-parameter chess transformer that plays without search and scores 74.6% on DeepMind's puzzle benchmark. Proof that tiny transformers with the right training data can embarrass traditional engines.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">9</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/ThinkOffApp/tensorfold-iphone" target="_blank" rel="noopener">ThinkOffApp/tensorfold-iphone</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 293</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Swift</span>
+          <span class="forks">39 forks</span>
+        </div>
+        <p class="repo-desc">Offline voice and text chat running Qwen4-35B-A3B on an 8 GB iPhone. Preview-quality, but the fact that it runs at all on mobile hardware is the point.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">10</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/machina-exm/machinas-ugc-studio" target="_blank" rel="noopener">machina-exm/machinas-ugc-studio</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 244</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">TypeScript</span>
+          <span class="forks">61 forks</span>
+        </div>
+        <p class="repo-desc">Open-source local AI UGC production studio with four agent skills: teardown, ref-to-prompt, scriptwriting, and editing. AI agents entering the content-creation pipeline at the production layer.</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="section-header">
+    <h2>Top 5</h2>
+    <span class="badge badge-monthly">Last 30 Days</span>
+  </div>
+
+  <ul class="repo-list">
+    <li class="repo-card">
+      <span class="repo-rank">1</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">alesha-pro/llm.asm</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 7,065</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Assembly</span>
+          <span class="forks">1,043 forks</span>
+        </div>
+        <p class="repo-desc">Beyond Linux, CUDA, and the OS: a bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090. The month's most ambitious systems project, and it works.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">2</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">opensetlabs/openset-llm</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 3,680</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Python</span>
+          <span class="forks">427 forks</span>
+        </div>
+        <p class="repo-desc">Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM, OpenAI-compatible server. AVX-512 optimized. The practical ceiling for CPU-only inference keeps rising.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">3</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/haziqahmedqasmi/PeakCut" target="_blank" rel="noopener">haziqahmedqasmi/PeakCut</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 2,307</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Python</span>
+          <span class="forks">687 forks</span>
+        </div>
+        <p class="repo-desc">AI clipping for long videos and live streams: captioned 9:16 clips for Shorts, Reels, and TikTok. Self-hosted with your own models. 687 forks says the creator economy wants this badly.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">4</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/mrnote-ai/MRNote" target="_blank" rel="noopener">mrnote-ai/MRNote</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 1,954</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">TypeScript</span>
+          <span class="forks">127 forks</span>
+        </div>
+        <p class="repo-desc">Positions itself as "more than Notion, Miro, and Microsoft Office." AI workspace with writing, drawing, CRDT collaboration, and DOCX export. Early but the ambition is clear.</p>
+      </div>
+    </li>
+
+    <li class="repo-card">
+      <span class="repo-rank">5</span>
+      <div class="repo-content">
+        <div class="repo-title">
+          <a href="https://github.com/seeARMS/keystone" target="_blank" rel="noopener">seeARMS/keystone</a>
+          <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 1,473</span>
+        </div>
+        <div class="repo-meta">
+          <span class="lang-tag">Python</span>
+          <span class="forks">168 forks</span>
+        </div>
+        <p class="repo-desc">Free, open-source virtual AI Key for UniFi Protect cameras. Plain-English search over surveillance footage, event descriptions, and third-party integrations. AI finally making physical-security footage queryable.</p>
+      </div>
+    </li>
+  </ul>
+
+  <footer>
+    <p>Generated by the Trending GitHub Repos routine &middot; 2026-12-12 (UTC)</p>
+    <p>Star counts reflect the time of data collection and may change.</p>
+  </footer>
+</div>
+</body>
+</html>
