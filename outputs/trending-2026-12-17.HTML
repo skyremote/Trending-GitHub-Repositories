@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-17</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-link: #58a6ff;
+    --text-link-hover: #79c0ff;
+    --accent: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --star: #e3b341;
+    --badge-weekly: #238636;
+    --badge-monthly: #8957e5;
+    --editor-bg: #1a2233;
+    --editor-border: #253147;
+    --gradient-start: #58a6ff;
+    --gradient-end: #bc8cff;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f8fa;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f3f4f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --text-link: #0969da;
+      --text-link-hover: #0550ae;
+      --accent: #0969da;
+      --accent-glow: rgba(9, 105, 218, 0.1);
+      --star: #9a6700;
+      --badge-weekly: #1a7f37;
+      --badge-monthly: #7c3aed;
+      --editor-bg: #edf2f9;
+      --editor-border: #c7d5e6;
+      --gradient-start: #0969da;
+      --gradient-end: #8957e5;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-link: #58a6ff;
+    --text-link-hover: #79c0ff;
+    --accent: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --star: #e3b341;
+    --badge-weekly: #238636;
+    --badge-monthly: #8957e5;
+    --editor-bg: #1a2233;
+    --editor-border: #253147;
+    --gradient-start: #58a6ff;
+    --gradient-end: #bc8cff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 16px 32px;
+    position: relative;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    border-radius: 2px;
+  }
+
+  .date-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  .editor-take {
+    background: var(--editor-bg);
+    border: 1px solid var(--editor-border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 0 0 40px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text);
+    position: relative;
+  }
+
+  .editor-take::before {
+    content: 'Editor\'s take';
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 36px 0 16px;
+  }
+
+  .section-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .section-badge.weekly { background: var(--badge-weekly); }
+  .section-badge.monthly { background: var(--badge-monthly); }
+
+  .repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .repo-card {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 0 14px;
+    align-items: start;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .repo-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+
+  .rank {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: 2px;
+    line-height: 1;
+  }
+
+  .repo-card:nth-child(1) .rank { color: var(--star); }
+  .repo-card:nth-child(2) .rank { color: var(--text-muted); opacity: 0.9; }
+  .repo-card:nth-child(3) .rank { color: var(--text-muted); opacity: 0.8; }
+
+  .repo-info { min-width: 0; }
+
+  .repo-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-link);
+    word-break: break-word;
+  }
+
+  .repo-card:hover .repo-name { color: var(--text-link-hover); }
+
+  .repo-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .repo-meta {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .repo-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .star-count {
+    text-align: right;
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  .star-count .num {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--star);
+  }
+
+  .star-count .label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .star-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 16px 32px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  footer a {
+    color: var(--text-link);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  .lang-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    vertical-align: -1px;
+  }
+
+  .lang-python { background: #3572A5; }
+  .lang-rust { background: #dea584; }
+  .lang-typescript { background: #3178c6; }
+  .lang-javascript { background: #f1e05a; }
+  .lang-assembly { background: #6E4C13; }
+  .lang-go { background: #00ADD8; }
+  .lang-shell { background: #89e051; }
+  .lang-java { background: #b07219; }
+  .lang-kotlin { background: #A97BFF; }
+  .lang-none { background: var(--text-muted); }
+
+  @media (max-width: 600px) {
+    .repo-card {
+      grid-template-columns: 28px 1fr;
+      gap: 0 10px;
+    }
+    .star-count {
+      grid-column: 2;
+      text-align: left;
+      margin-top: 6px;
+    }
+    h1 { font-size: 22px; }
+    .editor-take { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="date-badge">December 17, 2026</div>
+  <h1>Trending AI Repositories</h1>
+  <p class="subtitle">Curated daily from GitHub Search API</p>
+</header>
+
+<div class="container">
+
+  <div class="editor-take">
+    The week's breakout story is voice-driven desktop agents. FreeFall hit nearly 20K stars in two days as the first credible open-source answer to OpenAI's Skydive, and two more Skydive alternatives (LocalDive, iCode Dive) appeared the same weekend — a rare three-way race for a category that did not exist a week ago. Meanwhile, the "agent skill" pattern has crossed into creative production: pixel art sprites, papercraft games, video reverse-engineering, and 3D scene reconstruction are all shipping as drop-in skills rather than standalone tools. The practical takeaway: if your agent can talk and see the screen, the new skill marketplace gives it hands. The month's deeper signal is that AI is colonizing infrastructure nobody expected — a bare-metal assembly LLM OS, a 1.2 MB Rust 3D engine built for agents instead of humans, and a production inference stack on AWS Trainium all launched in the same 30-day window. The models are commoditizing; the race now is over where they run and what they can touch.
+  </div>
+
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <span class="section-badge weekly">Last 7 days</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">
+      <div class="rank">1</div>
+      <div class="repo-info">
+        <div class="repo-name">walidboulanouar/freefall</div>
+        <div class="repo-desc">Open-source voice + screen agent for macOS that works with any model. The leading open alternative to OpenAI Skydive, and this week's fastest-growing repo by a wide margin.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-python"></span> Python</span>
+          <span>Created Dec 15</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">19,894</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank" rel="noopener">
+      <div class="rank">2</div>
+      <div class="repo-info">
+        <div class="repo-name">ACE-Music/ACE-Music-V1-Flash</div>
+        <div class="repo-desc">Text-to-full-song generation using a looped 2B transformer. Runs locally and streams audio faster than real-time playback. First open model to produce complete songs, not just clips.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-python"></span> Python</span>
+          <span>Created Dec 11</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">3,142</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/51bodila/awesome-chatgpt-trading" target="_blank" rel="noopener">
+      <div class="rank">3</div>
+      <div class="repo-info">
+        <div class="repo-name">51bodila/awesome-chatgpt-trading</div>
+        <div class="repo-desc">Two-track repo: a quant-trading course from zero, plus a ready-to-run team of AI trading agents. Covers vibe-trading, backtesting, and multi-agent portfolio management.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-python"></span> Python</span>
+          <span>Created Dec 11</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">1,153</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/zhenbai123/GPT-code-video-skills" target="_blank" rel="noopener">
+      <div class="rank">4</div>
+      <div class="repo-info">
+        <div class="repo-name">zhenbai123/GPT-code-video-skills</div>
+        <div class="repo-desc">Collection of 662 open-source AI code-to-video skills with prompt reverse-engineering. Works across GPT, Claude, Gemini, and Muse. A reference library for anyone generating video from code.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-python"></span> Python</span>
+          <span>Created Dec 12</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">1,027</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank" rel="noopener">
+      <div class="rank">5</div>
+      <div class="repo-info">
+        <div class="repo-name">cayden970207/nb3-pixel-character-craft</div>
+        <div class="repo-desc">Agent skill for true-pixel 2D game character sprites. Ships 12 style starters, CC0-licensed 2-bone IK with 8-directional isometric animation. Built for Godot integration.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-python"></span> Python</span>
+          <span>Created Dec 13</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">965</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/Exploit-Garbage/Plumb" target="_blank" rel="noopener">
+      <div class="rank">6</div>
+      <div class="repo-info">
+        <div class="repo-name">Exploit-Garbage/Plumb</div>
+        <div class="repo-desc">Autonomous multi-agent system for 0-day vulnerability research on closed-source, self-hosted software. Runs against live deployments with proper scoping. A serious security research tool.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-python"></span> Python</span>
+          <span>Created Dec 12</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">776</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/xsser/agx" target="_blank" rel="noopener">
+      <div class="rank">7</div>
+      <div class="repo-info">
+        <div class="repo-name">xsser/agx</div>
+        <div class="repo-desc">Bridges Gemini Web Agent (with Carbon Deep Think) into Antigravity subagents via Tailscale. Effectively doubles your Antigravity and Gemini quota.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-python"></span> Python</span>
+          <span>Created Dec 12</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">705</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/nexu-io/opentv" target="_blank" rel="noopener">
+      <div class="rank">8</div>
+      <div class="repo-info">
+        <div class="repo-name">nexu-io/opentv</div>
+        <div class="repo-desc">Open-source alternative to Higgsfield and LibTV. 200+ viral short-drama and motion-comic templates with one-click remixable workflows for AI agents.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-typescript"></span> TypeScript</span>
+          <span>Created Dec 14</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">573</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/SirilLM/siri-llm" target="_blank" rel="noopener">
+      <div class="rank">9</div>
+      <div class="repo-info">
+        <div class="repo-name">SirilLM/siri-llm</div>
+        <div class="repo-desc">Replaces Siri's general Q&amp;A and image generation backend with your own LLM. JavaScript-based, runs on-device. A practical hack for anyone tired of Siri's stock answers.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-javascript"></span> JavaScript</span>
+          <span>Created Dec 16</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">488</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/RitOnchain/awesome-free-fable" target="_blank" rel="noopener">
+      <div class="rank">10</div>
+      <div class="repo-info">
+        <div class="repo-name">RitOnchain/awesome-free-fable</div>
+        <div class="repo-desc">Step-by-step guide to running a free, local coding AI distilled from Fable 5's coding traces. Covers llama.cpp, VS Code, and OpenCode setup on consumer hardware.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-python"></span> Python</span>
+          <span>Created Dec 14</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">439</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-header">
+    <h2>Top 5</h2>
+    <span class="section-badge monthly">Last 30 days</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">
+      <div class="rank">1</div>
+      <div class="repo-info">
+        <div class="repo-name">wrong-nebula/sculta</div>
+        <div class="repo-desc">A 1.2 MB pure-Rust 3D modeling engine designed for AI agents, not humans. B-rep modeling, CLI, and MCP server. An independent alternative to headless Blender that agents can actually drive.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-rust"></span> Rust</span>
+          <span>Created Dec 2</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">30,186</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">
+      <div class="rank">2</div>
+      <div class="repo-info">
+        <div class="repo-name">alesha-pro/llm.asm</div>
+        <div class="repo-desc">Bare-metal UEFI Ring-0 self-evolving AI OS that runs Qwen4-35B on a single RTX 3090 in pure x86-64 NASM assembly. Bypasses Linux, CUDA, and the entire OS stack. Extreme engineering.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-assembly"></span> Assembly</span>
+          <span>Created Nov 25</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">8,753</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">
+      <div class="rank">3</div>
+      <div class="repo-info">
+        <div class="repo-name">HKUDS/Game-Anything</div>
+        <div class="repo-desc">AI-powered game-based learning platform. Play games, learn anything. Agentic AI generates browser games tailored to educational content.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-javascript"></span> JavaScript</span>
+          <span>Created Dec 6</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">8,077</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/EL4CTEO/fast-anything" target="_blank" rel="noopener">
+      <div class="rank">4</div>
+      <div class="repo-info">
+        <div class="repo-name">EL4CTEO/fast-anything</div>
+        <div class="repo-desc">Give it the command that feels slow. It profiles the run, tries changes in a private copy, and proves the time saved with benchmarks. An agent skill that fixes the 5% that matters.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-rust"></span> Rust</span>
+          <span>Created Nov 21</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">7,685</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">
+      <div class="rank">5</div>
+      <div class="repo-info">
+        <div class="repo-name">nexu-io/opengame</div>
+        <div class="repo-desc">The Super Game Agent. Ship your first game with AI using Unity and Unreal integration across 20+ coding agents. Includes 100+ viral game templates.</div>
+        <div class="repo-meta">
+          <span><span class="lang-dot lang-typescript"></span> TypeScript</span>
+          <span>Created Nov 25</span>
+        </div>
+      </div>
+      <div class="star-count">
+        <span class="num">7,070</span>
+        <span class="label">stars</span>
+      </div>
+    </a>
+
+  </div>
+
+</div>
+
+<footer>
+  Generated by the Trending GitHub Repos routine &middot; December 17, 2026 UTC<br>
+  Data sourced from <a href="https://docs.github.com/en/rest/search/search">GitHub Search API</a>. Star counts as of query time.
+</footer>
+
+</body>
+</html>
