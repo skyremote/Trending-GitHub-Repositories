@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-18</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --gold: #e3b341;
+    --green: #3fb950;
+    --purple: #bc8cff;
+    --orange: #f0883e;
+    --red: #f85149;
+    --star: #e3b341;
+    --radius: 12px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Noto Sans, Helvetica, Arial, sans-serif;
+    --mono: 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  header .date-badge {
+    display: inline-block;
+    background: var(--accent-subtle);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #1f6feb44;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  header .subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  .editors-take {
+    background: linear-gradient(135deg, #1f6feb11 0%, #bc8cff11 100%);
+    border: 1px solid #1f6feb33;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .editors-take::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--purple));
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  .editors-take h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .editors-take p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 8px;
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-header .badge {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    transition: border-color 0.15s, background 0.15s;
+    position: relative;
+  }
+
+  .repo-card:hover {
+    border-color: #484f58;
+    background: var(--surface-hover);
+  }
+
+  .repo-card .rank {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 36px;
+    font-weight: 800;
+    color: #21262d;
+    line-height: 1;
+    font-family: var(--mono);
+    user-select: none;
+  }
+
+  .repo-card .top-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .repo-card .repo-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .repo-card .repo-name:hover {
+    text-decoration: underline;
+  }
+
+  .repo-card .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--star);
+    font-weight: 600;
+    background: #e3b34115;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .repo-card .stars svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--star);
+  }
+
+  .repo-card .description {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 0;
+    max-width: 760px;
+  }
+
+  .monthly .repo-card {
+    border-left: 3px solid var(--purple);
+  }
+
+  .footer {
+    text-align: center;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  .footer p {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px 16px 60px; }
+    header { padding: 32px 0 24px; }
+    header h1 { font-size: 24px; }
+    .editors-take { padding: 20px; }
+    .repo-card { padding: 16px; }
+    .repo-card .rank { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="date-badge">December 18, 2026</div>
+  <h1>Trending AI Repositories</h1>
+  <p class="subtitle">Curated daily from GitHub search data &mdash; stars, velocity, and relevance</p>
+</header>
+
+<section class="editors-take">
+  <h2>Editor's Take</h2>
+  <p>The OpenAI Skydive launch sent a shockwave through open source: four of this week's top repos are clones, miniatures, or bridges to it, and together they already outpace the original in platform coverage. The real story, though, is that desktop-agent infrastructure is splitting into two layers: a commodity voice-and-click loop on top, and a contested physics-and-identity layer underneath. <strong>physika</strong> builds rigid-body simulation specifically for agents, <strong>AI-IAM</strong> ships enterprise RBAC for them, and <strong>proof-of-humanity</strong> exists because we now need to prove a web request came from a person. If you are building agents that interact with the physical world or with each other, that lower layer is where your dependencies are about to get interesting.</p>
+</section>
+
+<section class="weekly">
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <span class="line"></span>
+    <span class="badge">Last 7 days</span>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">01</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">walidboulanouar/freefall</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 26,694</span>
+    </div>
+    <p class="description">Open-source alternative to OpenAI Skydive. Voice + screen agent for macOS that works with any model provider. Exploded from zero to 26k stars in three days, the fastest-growing repo of the week by an order of magnitude.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">02</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/xsser/agx" target="_blank" rel="noopener">xsser/agx</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 742</span>
+    </div>
+    <p class="description">Bridges Gemini Web Agent into Antigravity Subagents and Tailscale networks. Doubles your Antigravity and Gemini quota by multiplexing across accounts. Power-user plumbing, not a product.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">03</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/ds-kimi/keytremor" target="_blank" rel="noopener">ds-kimi/keytremor</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 698</span>
+    </div>
+    <p class="description">Reads keystrokes from your MacBook's built-in accelerometer and gyroscope using ML. Includes a browser game, full evaluation suite, and proposed defenses. Important security research with real-world privacy implications.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">04</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/huizhi-ai/AI-IAM" target="_blank" rel="noopener">huizhi-ai/AI-IAM</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 465</span>
+    </div>
+    <p class="description">Enterprise identity, RBAC and gateway governance for humans and AI agents. OIDC/JWT, token exchange, sk_live key management, and APISIX integration. The first serious open-source IAM purpose-built for agentic workloads.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">05</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/voyager-so/physika" target="_blank" rel="noopener">voyager-so/physika</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 344</span>
+    </div>
+    <p class="description">Physics engine for AI agents. Rigid bodies, fracture and destruction for Blender, up to 15x faster and more accurate than the existing pipeline. A deliberate bet that agents need their own physics runtime.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">06</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/Linus-Ma/CryptoPerpML" target="_blank" rel="noopener">Linus-Ma/CryptoPerpML</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 283</span>
+    </div>
+    <p class="description">Deep learning CTA system for cryptocurrency perpetual futures. Walk-forward validation, event-driven backtesting, portfolio risk controls, and autonomous cloud paper trading. Well-structured quantitative research repo with PyTorch.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">07</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/soflomart/proof-of-humanity" target="_blank" rel="noopener">soflomart/proof-of-humanity</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 245</span>
+    </div>
+    <p class="description">"Web4" proof-of-personhood layer. Proof-of-Process for content, an Agent Shield against bots, and a human-only content verification system. Infrastructure to prove you are not an agent.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">08</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/amElnagdy/design-hillclimb" target="_blank" rel="noopener">amElnagdy/design-hillclimb</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 230</span>
+    </div>
+    <p class="description">Iterative UI improvement via a council of AI models. Models score screenshots, your agent fixes what they find, and a fitness function tracks convergence. Hill-climbing applied to design quality.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">09</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/witnesstodark/broken-sky" target="_blank" rel="noopener">witnesstodark/broken-sky</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 200</span>
+    </div>
+    <p class="description">"World of Oldcraft: The Broken Sky" &mdash; an online MMO in Unreal Engine 5.9 built with AI agents. Play it, take it apart, build on it. The first open-source MMO where agents are both the builders and NPCs.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">10</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/TianyuCodings/NanoSkydive" target="_blank" rel="noopener">TianyuCodings/NanoSkydive</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 144</span>
+    </div>
+    <p class="description">A minimal Skydive clone for macOS and Linux. Two off-the-shelf vision models and one tiny loop that drive your desktop, a web page, or a phone. Proves the core pattern fits in a few hundred lines.</p>
+  </div>
+</section>
+
+<section class="monthly">
+  <div class="section-header">
+    <h2>Top 5</h2>
+    <span class="line"></span>
+    <span class="badge">Last 30 days</span>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">01</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">alesha-pro/llm.asm</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 8,868</span>
+    </div>
+    <p class="description">Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 AI OS that runs Qwen4-35B-A3B on a single RTX 3090 in assembly. The most technically audacious repo of the month. Strips away every abstraction layer between hardware and inference.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">02</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">HKUDS/Game-Anything</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 8,247</span>
+    </div>
+    <p class="description">From HKU Data Science lab. "Play Games. Learn Anything." Turns any subject into a playable game for learning. Research-grade work with strong community adoption.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">03</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/51bodila/all-uncensored-ai" target="_blank" rel="noopener">51bodila/all-uncensored-ai</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 7,526</span>
+    </div>
+    <p class="description">One command checks your device, picks the best-ranked uncensored model, installs it, and runs it locally. The "it just works" installer for local AI, optimized for privacy-first users.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">04</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/mrnote-ai/MRNote" target="_blank" rel="noopener">mrnote-ai/MRNote</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 3,451</span>
+    </div>
+    <p class="description">Next-gen AI workspace that merges writing, drawing, and project management. Positions itself as an alternative to Notion, Miro, and Microsoft Office with native AI throughout.</p>
+  </div>
+
+  <div class="repo-card">
+    <span class="rank">05</span>
+    <div class="top-row">
+      <a class="repo-name" href="https://github.com/ThreatDefence/agentic-attack-detections" target="_blank" rel="noopener">ThreatDefence/agentic-attack-detections</a>
+      <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 2,258</span>
+    </div>
+    <p class="description">Detection rules, IOCs, and randomized cloud decoys for AI agent attack frameworks (ARTEX, Cairn, PentAGI, HexStrike, CyberMon). The defensive counterpart to the agentic security wave. Essential for anyone running agents in production.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Generated 2026-12-18T04:09Z by the <a href="https://github.com/skyremote/trending-github-repositories">Trending GitHub Repos</a> routine</p>
+</footer>
+
+</div>
+</body>
+</html>
