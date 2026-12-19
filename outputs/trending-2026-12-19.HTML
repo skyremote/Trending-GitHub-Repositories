@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-19</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --gold: #f0c000;
+    --green: #3fb950;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --red: #f85149;
+    --tag-bg: #21262d;
+    --tag-border: #30363d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+  }
+  header {
+    text-align: center;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  header .date {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+  .editor-take {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .editor-take::before {
+    content: 'EDITOR\'S TAKE';
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .editor-take p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-label h2 {
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .section-label .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-label .badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    padding: 2px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .repo-list { list-style: none; margin-bottom: 40px; }
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: default;
+  }
+  .repo-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .repo-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .repo-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .rank-1 { background: linear-gradient(135deg, #f0c000, #e6a800); color: #000; }
+  .rank-2 { background: linear-gradient(135deg, #b0b8c4, #8b949e); color: #000; }
+  .rank-3 { background: linear-gradient(135deg, #cd7f32, #a0622e); color: #fff; }
+  .rank-n { background: var(--tag-bg); color: var(--text-muted); border: 1px solid var(--tag-border); }
+  .repo-name {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .repo-name a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .repo-name a:hover { text-decoration: underline; }
+  .repo-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(240,192,0,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .repo-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .repo-analysis {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    font-style: italic;
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+  }
+  .repo-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .meta-tag {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .meta-tag.lang { color: var(--purple); border-color: rgba(188,140,255,0.3); }
+  .mentions-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 40px;
+  }
+  .mentions-section h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .mention-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .mention-item:last-child { border-bottom: none; }
+  .mention-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .mention-item a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .mention-item a:hover { text-decoration: underline; }
+  .mention-item .stars-sm {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .mention-item p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-tab {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    user-select: none;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  footer {
+    text-align: center;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    header { padding: 32px 0 24px; }
+    header h1 { font-size: 22px; }
+    .repo-header { flex-direction: column; }
+    .nav-tab { padding: 10px 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Trending AI Repos</h1>
+    <div class="date">December 19, 2026 &middot; Weekly Brief</div>
+  </header>
+
+  <div class="editor-take">
+    <p>The Skydive effect is real. OpenAI shipped its desktop agent and, within 72 hours, four open-source clones crossed meaningful star counts &mdash; freefall alone passed 31k. The pattern is not new (Devin spawned a half-dozen alternatives last year) but the speed is: voice-plus-screen is now table stakes for any desktop agent pitch. Beyond the Skydive clones, two things stand out. First, Rust is quietly eating the AI tooling layer &mdash; sculta (3D engine), fcode (coding harness), and clipy (screen recorder) all chose Rust over Python, optimizing for binary size and agent-embeddability over notebook friendliness. Second, the &ldquo;make games with agents&rdquo; niche went from zero to two separate 7k+ star projects in a single month. The gap between &ldquo;agent can write code&rdquo; and &ldquo;agent can ship a product&rdquo; is closing faster on games than on SaaS, probably because games have tighter feedback loops and more forgiving users.</p>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('weekly')">Last 7 Days</button>
+    <button class="nav-tab" onclick="showTab('monthly')">Last 30 Days</button>
+    <button class="nav-tab" onclick="showTab('mentions')">Honorable Mentions</button>
+  </div>
+
+  <div id="weekly" class="tab-content active">
+    <div class="section-label">
+      <h2>Top 10</h2>
+      <div class="line"></div>
+      <span class="badge">Dec 12 &ndash; 19</span>
+    </div>
+    <ul class="repo-list">
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-1">1</span>
+            <span class="repo-name"><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">walidboulanouar/freefall</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 31,084</span>
+        </div>
+        <p class="repo-desc">The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.</p>
+        <p class="repo-analysis">The runaway hit of the week; 31k stars in four days says more about the demand for open desktop agents than the code itself.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Python</span>
+          <span class="meta-tag">desktop-agent</span>
+          <span class="meta-tag">voice-control</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-2">2</span>
+            <span class="repo-name"><a href="https://github.com/ds-kimi/keytremor" target="_blank" rel="noopener">ds-kimi/keytremor</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 734</span>
+        </div>
+        <p class="repo-desc">Your MacBook can feel what you type: reads keystrokes from the built-in motion sensor (accelerometer + gyroscope). Browser game, full evaluation and defenses included.</p>
+        <p class="repo-analysis">A reminder that side-channel attacks keep getting more creative. Useful security research with actionable mitigations.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Python</span>
+          <span class="meta-tag">security-research</span>
+          <span class="meta-tag">side-channel</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-3">3</span>
+            <span class="repo-name"><a href="https://github.com/xuliang2024/lowb" target="_blank" rel="noopener">xuliang2024/lowb</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 559</span>
+        </div>
+        <p class="repo-desc">AI subscription price comparison radar: aggregates 1,400+ vendors, 39,500+ listings for ChatGPT Plus, Claude, Gemini, Grok and Cursor with 90-day price history and 170+ API relay uptime monitors.</p>
+        <p class="repo-analysis">The boring-but-useful category. If you are spending on multiple AI subscriptions, this is the PCPartPicker moment for LLM access.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">TypeScript</span>
+          <span class="meta-tag">price-tracker</span>
+          <span class="meta-tag">ai-pricing</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">4</span>
+            <span class="repo-name"><a href="https://github.com/Linus-Ma/CryptoPerpML" target="_blank" rel="noopener">Linus-Ma/CryptoPerpML</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 353</span>
+        </div>
+        <p class="repo-desc">Deep learning CTA system for cryptocurrency perpetual futures. Walk-forward validation, event-driven backtesting, portfolio risk controls and autonomous cloud paper trading.</p>
+        <p class="repo-analysis">Serious quant infrastructure rather than another demo. Walk-forward validation and event-driven backtesting set it apart from weekend trading bots.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Python</span>
+          <span class="meta-tag">pytorch</span>
+          <span class="meta-tag">quantitative-finance</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">5</span>
+            <span class="repo-name"><a href="https://github.com/ftooling/fcode" target="_blank" rel="noopener">ftooling/fcode</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 176</span>
+        </div>
+        <p class="repo-desc">Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm.</p>
+        <p class="repo-analysis">The first full-stack agent shell written entirely in Rust. Covers CLI, TUI and desktop in one codebase, with multi-agent swarm built in.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Rust</span>
+          <span class="meta-tag">coding-agent</span>
+          <span class="meta-tag">mcp</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">6</span>
+            <span class="repo-name"><a href="https://github.com/kendrekaran/glide" target="_blank" rel="noopener">kendrekaran/glide</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 156</span>
+        </div>
+        <p class="repo-desc">Open-source real-time Mac control by voice or text. Works with Claude Code, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, MiniMax and Ollama.</p>
+        <p class="repo-analysis">Lighter-weight Skydive alternative focused on model-agnosticism. The provider list is the selling point.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Swift</span>
+          <span class="meta-tag">computer-use</span>
+          <span class="meta-tag">voice-control</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">7</span>
+            <span class="repo-name"><a href="https://github.com/TianyuCodings/NanoSkydive" target="_blank" rel="noopener">TianyuCodings/NanoSkydive</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 147</span>
+        </div>
+        <p class="repo-desc">A nano Skydive for macOS and Linux: two off-the-shelf vision models and one tiny loop that drive your desktop, a web page or a robot arm. ~900 lines, no app, no training.</p>
+        <p class="repo-analysis">The minimalist entry in the Skydive-clone wave. The MuJoCo robot arm integration is the differentiator nobody expected.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Python</span>
+          <span class="meta-tag">computer-use</span>
+          <span class="meta-tag">robotics</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">8</span>
+            <span class="repo-name"><a href="https://github.com/gmidave/ai-motion-studio" target="_blank" rel="noopener">gmidave/ai-motion-studio</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 126</span>
+        </div>
+        <p class="repo-desc">All-in-one AI motion graphics and 3D studio toolkit: 38 open-source video, 3D, CAD, voice and audio tools wired for coding agents.</p>
+        <p class="repo-analysis">An opinionated creative pipeline. The value is in the wiring, not the tools themselves &mdash; getting 38 tools to talk to each other is the hard part.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Shell</span>
+          <span class="meta-tag">motion-graphics</span>
+          <span class="meta-tag">coding-agents</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">9</span>
+            <span class="repo-name"><a href="https://github.com/kyegomez/Open-Neon" target="_blank" rel="noopener">kyegomez/Open-Neon</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 115</span>
+        </div>
+        <p class="repo-desc">Single-file PyTorch implementation of a Gemini 4 Neon-inspired architecture: Sparse Mixture-of-Experts backbone with Gemma 4&rsquo;s hybrid attention.</p>
+        <p class="repo-analysis">Research-oriented and readable. Good reference for understanding how sparse MoE and hybrid attention interact in a modern architecture.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Python</span>
+          <span class="meta-tag">pytorch</span>
+          <span class="meta-tag">sparse-moe</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">10</span>
+            <span class="repo-name"><a href="https://github.com/yyexee/stocks-agent" target="_blank" rel="noopener">yyexee/stocks-agent</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 103</span>
+        </div>
+        <p class="repo-desc">Benchmark and leaderboard for LLM trading agents on US stocks, with news replayed by the minute it was published.</p>
+        <p class="repo-analysis">Fills the gap between &ldquo;LLMs can reason about finance&rdquo; and &ldquo;prove it on real data.&rdquo; Minute-level news replay is the right level of rigor.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Python</span>
+          <span class="meta-tag">trading-agents</span>
+          <span class="meta-tag">benchmark</span>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <div id="monthly" class="tab-content">
+    <div class="section-label">
+      <h2>Top 5</h2>
+      <div class="line"></div>
+      <span class="badge">Nov 19 &ndash; Dec 19</span>
+    </div>
+    <ul class="repo-list">
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-1">1</span>
+            <span class="repo-name"><a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">wrong-nebula/sculta</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 32,423</span>
+        </div>
+        <p class="repo-desc">A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server.</p>
+        <p class="repo-analysis">The month's breakout project. Agents need 3D the same way they needed browsers &mdash; sculta makes it embeddable instead of shelling out to Blender.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Rust</span>
+          <span class="meta-tag">3d-modeling</span>
+          <span class="meta-tag">mcp</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-2">2</span>
+            <span class="repo-name"><a href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">alesha-pro/llm.asm</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 8,930</span>
+        </div>
+        <p class="repo-desc">Bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B on a single RTX 3090 in pure x86-64 NASM and SM86 SASS. 150 tok/s, 64K ctx in 22 GB VRAM.</p>
+        <p class="repo-analysis">Extreme engineering as art. Beyond Linux, CUDA and the OS: proof that an LLM can run on nothing but firmware and hand-written assembly.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Assembly</span>
+          <span class="meta-tag">bare-metal</span>
+          <span class="meta-tag">uefi</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-3">3</span>
+            <span class="repo-name"><a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">HKUDS/Game-Anything</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 8,406</span>
+        </div>
+        <p class="repo-desc">Play Games, Learn Anything. AI generates playable games from educational content.</p>
+        <p class="repo-analysis">From HKU's Data Science lab. The &ldquo;gamify learning with AI&rdquo; concept finally has a credible implementation.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">JavaScript</span>
+          <span class="meta-tag">education</span>
+          <span class="meta-tag">game-generation</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">4</span>
+            <span class="repo-name"><a href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">nexu-io/opengame</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 7,210</span>
+        </div>
+        <p class="repo-desc">The Super Game Agent: ship your first $100K game with AI. Unity and Unreal for 20+ coding agents, with 100+ viral games to remix. Publish to TapTap, WeChat, Telegram and itch.io.</p>
+        <p class="repo-analysis">Games are where &ldquo;agent ships a product&rdquo; is happening first. Tight feedback loops and forgiving users make games the ideal proving ground.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">TypeScript</span>
+          <span class="meta-tag">unity</span>
+          <span class="meta-tag">game-dev</span>
+        </div>
+      </li>
+
+      <li class="repo-card">
+        <div class="repo-header">
+          <div style="display:flex;align-items:center;">
+            <span class="repo-rank rank-n">5</span>
+            <span class="repo-name"><a href="https://github.com/clipy-recorder/clipy" target="_blank" rel="noopener">clipy-recorder/clipy</a></span>
+          </div>
+          <span class="repo-stars">&#9733; 4,151</span>
+        </div>
+        <p class="repo-desc">AI-native screen recorder in Rust. Record your screen and talk; coding agents get the transcript, key moments and screenshots automatically.</p>
+        <p class="repo-analysis">Bridges the gap between human screen recordings and agent-readable context. The &ldquo;AI-native&rdquo; label is overused, but here it actually means something.</p>
+        <div class="repo-meta">
+          <span class="meta-tag lang">Rust</span>
+          <span class="meta-tag">screen-recorder</span>
+          <span class="meta-tag">developer-tools</span>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <div id="mentions" class="tab-content">
+    <div class="section-label">
+      <h2>Honorable Mentions</h2>
+      <div class="line"></div>
+      <span class="badge">Worth watching</span>
+    </div>
+    <div class="mentions-section">
+      <div class="mention-item">
+        <div class="dot"></div>
+        <div>
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust" target="_blank" rel="noopener">dmoliveira/scikit-learn-in-rust</a> <span class="stars-sm">&#9733; 106</span>
+          <p>Scikit-learn reimplemented in Rust with interactive 3D models and notebooks. Educational, not production, but signals growing Rust ML interest.</p>
+        </div>
+      </div>
+      <div class="mention-item">
+        <div class="dot"></div>
+        <div>
+          <a href="https://github.com/off-grid-ai/qwen4-phone" target="_blank" rel="noopener">off-grid-ai/qwen4-phone</a> <span class="stars-sm">&#9733; 70</span>
+          <p>Run Qwen4-35B on a 2020 Android phone: ~12 tok/s, no cloud, no subscription. Edge AI pushed to its logical extreme.</p>
+        </div>
+      </div>
+      <div class="mention-item">
+        <div class="dot"></div>
+        <div>
+          <a href="https://github.com/willsshan/kaze" target="_blank" rel="noopener">willsshan/kaze</a> <span class="stars-sm">&#9733; 84</span>
+          <p>Personal agent that stores everything it remembers as plain Markdown in your notes folder. Local-first memory done right.</p>
+        </div>
+      </div>
+      <div class="mention-item">
+        <div class="dot"></div>
+        <div>
+          <a href="https://github.com/AutonomOps/OpenDevv" target="_blank" rel="noopener">AutonomOps/OpenDevv</a> <span class="stars-sm">&#9733; 81</span>
+          <p>Open-source personal AI software engineer with code graph, code search and AI code review. Electron-based, works with local models via Ollama.</p>
+        </div>
+      </div>
+      <div class="mention-item">
+        <div class="dot"></div>
+        <div>
+          <a href="https://github.com/morel-ai-lab/morel-flash" target="_blank" rel="noopener">morel-ai-lab/morel-flash</a> <span class="stars-sm">&#9733; 58</span>
+          <p>Open linear-time language model: delta-rule matrix memory + decay gating + half sliding-window attention. Research from MoreL AI lab.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Generated by the Trending GitHub Repos routine &middot; 2026-12-19 UTC
+  </footer>
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
