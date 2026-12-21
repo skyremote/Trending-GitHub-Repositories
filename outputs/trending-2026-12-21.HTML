@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repositories — December 21, 2026</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-dim: #1f6feb;
+    --green: #3fb950;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --pink: #f778ba;
+    --star: #e3b341;
+    --tag-bg: #1f2937;
+    --tag-text: #9ca3af;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1a1e2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .header .date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-top: 32px;
+    margin-bottom: 32px;
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    padding: 12px 20px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+  }
+
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .editors-note {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 32px;
+    line-height: 1.75;
+  }
+
+  .editors-note h2 {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .editors-note p {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-size: 0.925rem;
+  }
+
+  .editors-note p:last-child { margin-bottom: 0; }
+  .editors-note strong { color: var(--text); font-weight: 600; }
+
+  .repo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .repo-card:hover {
+    border-color: var(--accent-dim);
+    background: var(--bg-hover);
+  }
+
+  .repo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .repo-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent-dim);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .repo-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .repo-name {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .repo-name:hover { text-decoration: underline; }
+
+  .repo-meta {
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .meta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .meta-badge .star-icon { color: var(--star); }
+
+  .lang-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .lang-python { background: #3572A5; }
+  .lang-typescript { background: #3178c6; }
+  .lang-rust { background: #dea584; }
+  .lang-java { background: #b07219; }
+  .lang-cpp { background: #f34b7d; }
+  .lang-shell { background: #89e051; }
+  .lang-swift { background: #F05138; }
+  .lang-csharp { background: #178600; }
+  .lang-javascript { background: #f1e05a; }
+  .lang-typst { background: #239dad; }
+  .lang-c { background: #555555; }
+
+  .repo-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .repo-insight {
+    font-size: 0.85rem;
+    color: var(--text);
+    background: rgba(88, 166, 255, 0.06);
+    border-left: 3px solid var(--accent-dim);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    line-height: 1.6;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .section-badge {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .badge-7d { background: rgba(63, 185, 80, 0.15); color: var(--green); }
+  .badge-30d { background: rgba(188, 140, 255, 0.15); color: var(--purple); }
+
+  .mentions-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin-top: 8px;
+  }
+
+  .mentions-table th {
+    text-align: left;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .mentions-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .mentions-table tr:last-child td { border-bottom: none; }
+
+  .mentions-table a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .mentions-table a:hover { text-decoration: underline; }
+
+  .mentions-table .stars-cell {
+    text-align: right;
+    color: var(--star);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .header { padding: 32px 16px 28px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 16px; }
+    .repo-header { flex-direction: column; gap: 8px; }
+    .repo-meta { flex-wrap: wrap; }
+    .nav-tab { padding: 10px 14px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Trending AI Repositories</h1>
+  <div class="date">December 21, 2026 &middot; Data from GitHub Search API &middot; Star counts are point-in-time</div>
+</div>
+
+<div class="container">
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('take')">Editor's Take</button>
+    <button class="nav-tab" onclick="showTab('7day')">Top 10 &mdash; 7 Days</button>
+    <button class="nav-tab" onclick="showTab('30day')">Top 5 &mdash; 30 Days</button>
+    <button class="nav-tab" onclick="showTab('mentions')">Honorable Mentions</button>
+  </div>
+
+  <!-- EDITOR'S TAKE -->
+  <div id="tab-take" class="tab-content active">
+    <div class="editors-note">
+      <h2>Editor's Take</h2>
+      <p>The desktop-agent wave has officially crested. After OpenAI shipped Skydive, the open-source community answered with a half-dozen alternatives in a single week &mdash; and <strong>Freefall</strong> ran away with 36K+ stars, the kind of velocity that usually signals a category, not just a project. The pattern: voice-driven, screen-aware agents that treat your entire desktop as an API surface.</p>
+      <p>Meanwhile, the picks-and-shovels layer keeps thickening. Identity governance for agents (<strong>AI-IAM</strong>), physics engines purpose-built for agents (<strong>Physika</strong>), and 3D modeling runtimes agents can call directly (<strong>Bob</strong>) all shipped this week. The industry is no longer debating whether agents will act autonomously &mdash; it is building the infrastructure that assumes they will.</p>
+      <p>On the 30-day chart, <strong>MRNote</strong> stands out as a serious attempt to unify AI-native writing, drawing, and workspace features into one CRDT-backed app. And <strong>SleepyToken</strong> might be the most honest product pitch of the month: it burns your idle API credits on half-formed ideas while you sleep. We've reached the point where wasted tokens feel like wasted electricity.</p>
+      <p>One thread to watch: AI education. <strong>AI-Xue</strong>, a free Typst-based AI math textbook, cleared 900+ stars in under three weeks. The demand for structured, accessible AI curricula is real and underserved.</p>
+    </div>
+  </div>
+
+  <!-- 7-DAY LIST -->
+  <div id="tab-7day" class="tab-content">
+    <div class="section-header">
+      <h2>Top 10 Trending</h2>
+      <span class="section-badge badge-7d">Last 7 Days</span>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">1</span>
+          <a class="repo-name" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">walidboulanouar/freefall</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 36,569</span>
+          <span class="meta-badge"><span class="lang-dot lang-python"></span> Python</span>
+          <span class="meta-badge">Dec 15</span>
+        </div>
+      </div>
+      <div class="repo-desc">Open-source alternative to OpenAI Skydive. Voice + screen agent for macOS that works with any model provider. Talk to your computer and it clicks, types, and navigates for you.</div>
+      <div class="repo-insight">Fastest-growing repo of the week by an order of magnitude. The Skydive-alternative space is heating up, and Freefall's model-agnostic approach gives it staying power beyond any single provider's API.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">2</span>
+          <a class="repo-name" href="https://github.com/Bndrwe/bob" target="_blank" rel="noopener">Bndrwe/bob</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 2,470</span>
+          <span class="meta-badge"><span class="lang-dot lang-python"></span> Python</span>
+          <span class="meta-badge">Dec 18</span>
+        </div>
+      </div>
+      <div class="repo-desc">3D modeling, lighting, and path tracing for AI agents. Ships as a single 1.15 MB file with zero dependencies. v1.0.1 adds leak-free boolean operations.</div>
+      <div class="repo-insight">Agents are acquiring spatial reasoning tools. A dependency-free 3D engine that agents can call directly is a meaningful primitive for robotics, game dev, and simulation workflows.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">3</span>
+          <a class="repo-name" href="https://github.com/Sudhendra/pretrain-index" target="_blank" rel="noopener">Sudhendra/pretrain-index</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 1,069</span>
+          <span class="meta-badge"><span class="lang-dot lang-typescript"></span> TypeScript</span>
+          <span class="meta-badge">Dec 19</span>
+        </div>
+      </div>
+      <div class="repo-desc">Markdown-first pre-training knowledge base and lite-graph covering 354 specs, 1,450 edges, and 24 frontier lab fleets. Includes REST/Scalar API and MCP server.</div>
+      <div class="repo-insight">A structured, queryable index of what went into training frontier models. Useful for researchers tracking data provenance and model lineage.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">4</span>
+          <a class="repo-name" href="https://github.com/huizhi-ai/AI-IAM" target="_blank" rel="noopener">huizhi-ai/AI-IAM</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 886</span>
+          <span class="meta-badge"><span class="lang-dot lang-java"></span> Java</span>
+          <span class="meta-badge">Dec 16</span>
+        </div>
+      </div>
+      <div class="repo-desc">Enterprise Identity, RBAC, and Gateway governance for both humans and AI agents. Supports OIDC/JWT, Token Exchange, and sk_live key management with APISIX integration.</div>
+      <div class="repo-insight">As agents proliferate in enterprise settings, identity and access control becomes a first-class problem. This repo addresses the gap between human IAM systems and agent-native auth patterns.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">5</span>
+          <a class="repo-name" href="https://github.com/xuliang2024/lowb" target="_blank" rel="noopener">xuliang2024/lowb</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 872</span>
+          <span class="meta-badge"><span class="lang-dot lang-typescript"></span> TypeScript</span>
+          <span class="meta-badge">Dec 16</span>
+        </div>
+      </div>
+      <div class="repo-desc">AI subscription price comparison radar. Aggregates 1,400+ vendors and 39,500+ product listings across ChatGPT Plus/Pro, Claude, Gemini, Grok, and Cursor.</div>
+      <div class="repo-insight">The AI subscription market is fragmented enough to warrant its own comparison engine. Useful for teams managing multiple AI tool budgets.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">6</span>
+          <a class="repo-name" href="https://github.com/voyager-so/physika" target="_blank" rel="noopener">voyager-so/physika</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 587</span>
+          <span class="meta-badge"><span class="lang-dot lang-cpp"></span> C++</span>
+          <span class="meta-badge">Dec 16</span>
+        </div>
+      </div>
+      <div class="repo-desc">Physics engine for AI agents. Rigid bodies, fracture, and destruction for Blender &mdash; up to 15x faster and more physically correct than alternatives.</div>
+      <div class="repo-insight">Embodied AI and simulation-driven training need fast, accurate physics. Physika gives agents a Blender-native engine for destruction and dynamics.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">7</span>
+          <a class="repo-name" href="https://github.com/vunokfertoas/ai-stocks" target="_blank" rel="noopener">vunokfertoas/ai-stocks</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 394</span>
+          <span class="meta-badge"><span class="lang-dot lang-python"></span> Python</span>
+          <span class="meta-badge">Dec 18</span>
+        </div>
+      </div>
+      <div class="repo-desc">Open-source CLI that scores AI-sector stocks (NVIDIA, AMD, Broadcom, Microsoft, Meta) on growth, momentum, profitability, and valuation. No API keys required.</div>
+      <div class="repo-insight">Straightforward, transparent stock screening for the AI sector. Runs locally, no subscriptions, no data vendor lock-in.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">8</span>
+          <a class="repo-name" href="https://github.com/ndragun92/gamedev-craft" target="_blank" rel="noopener">ndragun92/gamedev-craft</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 272</span>
+          <span class="meta-badge"><span class="lang-dot lang-python"></span> Python</span>
+          <span class="meta-badge">Dec 17</span>
+        </div>
+      </div>
+      <div class="repo-desc">Practical game development skills and guidelines packaged for AI coding agents. Lessons from building and shipping real games.</div>
+      <div class="repo-insight">Part of the growing "skills for agents" ecosystem &mdash; domain expertise distilled into formats that Claude Code, Codex, and similar tools can consume directly.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">9</span>
+          <a class="repo-name" href="https://github.com/gmidave/ai-motion-studio" target="_blank" rel="noopener">gmidave/ai-motion-studio</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 253</span>
+          <span class="meta-badge"><span class="lang-dot lang-shell"></span> Shell</span>
+          <span class="meta-badge">Dec 17</span>
+        </div>
+      </div>
+      <div class="repo-desc">All-in-one AI motion graphics and 3D studio toolkit wiring together 38 open-source video, 3D, CAD, voice, and audio tools for coding agents.</div>
+      <div class="repo-insight">An opinionated integration layer that turns a pile of creative tools into an agent-callable studio. Useful for content teams automating video production.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank">10</span>
+          <a class="repo-name" href="https://github.com/ftooling/fcode" target="_blank" rel="noopener">ftooling/fcode</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 196</span>
+          <span class="meta-badge"><span class="lang-dot lang-rust"></span> Rust</span>
+          <span class="meta-badge">Dec 17</span>
+        </div>
+      </div>
+      <div class="repo-desc">Native Rust coding-agent harness featuring CLI, Ratatui TUI, Tauri v2 desktop app, MCP, ACP, and built-in /swarm orchestration.</div>
+      <div class="repo-insight">A Rust-native take on the coding-agent runtime. Interesting for teams that want agent tooling with low memory footprint and native desktop integration.</div>
+    </div>
+
+  </div>
+
+  <!-- 30-DAY LIST -->
+  <div id="tab-30day" class="tab-content">
+    <div class="section-header">
+      <h2>Top 5 Trending</h2>
+      <span class="section-badge badge-30d">Last 30 Days</span>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank" style="background: #7c3aed;">1</span>
+          <a class="repo-name" href="https://github.com/mrnote-ai/MRNote" target="_blank" rel="noopener">mrnote-ai/MRNote</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 3,876</span>
+          <span class="meta-badge"><span class="lang-dot lang-typescript"></span> TypeScript</span>
+          <span class="meta-badge">Dec 2</span>
+        </div>
+      </div>
+      <div class="repo-desc">Next-gen AI workspace that brings writing, drawing, and project management into one CRDT-backed app. Positions itself against Notion, Miro, and Microsoft Office.</div>
+      <div class="repo-insight">The all-in-one AI workspace category is crowded, but MRNote's CRDT-first architecture suggests it is built for real-time collaboration from the ground up, not bolted on after the fact.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank" style="background: #7c3aed;">2</span>
+          <a class="repo-name" href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener">erkamyaman/sleepytoken</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 2,360</span>
+          <span class="meta-badge"><span class="lang-dot lang-rust"></span> Rust</span>
+          <span class="meta-badge">Dec 8</span>
+        </div>
+      </div>
+      <div class="repo-desc">Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects. Autonomous background agent for unused API quota.</div>
+      <div class="repo-insight">A novel approach to the "idle tokens" problem. As teams pay for committed API throughput, tools that extract value from unused capacity will find a natural audience.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank" style="background: #7c3aed;">3</span>
+          <a class="repo-name" href="https://github.com/Gradiated/grad" target="_blank" rel="noopener">Gradiated/grad</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 1,542</span>
+          <span class="meta-badge"><span class="lang-dot lang-python"></span> Python</span>
+          <span class="meta-badge">Nov 26</span>
+        </div>
+      </div>
+      <div class="repo-desc">Open-source post-training stack for developers. Train, evaluate, and ship task-specific models with LoRA and other fine-tuning methods.</div>
+      <div class="repo-insight">Post-training is becoming the default way teams customize models. <code>grad</code> lowers the barrier by packaging the full train-eval-deploy loop into one open-source tool.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank" style="background: #7c3aed;">4</span>
+          <a class="repo-name" href="https://github.com/sherwinvishesh/Intelligent-Model-Router" target="_blank" rel="noopener">sherwinvishesh/Intelligent-Model-Router</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 1,108</span>
+          <span class="meta-badge"><span class="lang-dot lang-python"></span> Python</span>
+          <span class="meta-badge">Nov 25</span>
+        </div>
+      </div>
+      <div class="repo-desc">Free, open-source router that scores every prompt locally and routes it to the right model tier. Stops you from paying top-model prices for easy prompts.</div>
+      <div class="repo-insight">Cost optimization for multi-model deployments is a real operational need. Local scoring means no data leaves your infrastructure before routing.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-header">
+        <div class="repo-title-group">
+          <span class="repo-rank" style="background: #7c3aed;">5</span>
+          <a class="repo-name" href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener">aporiafox/AI-Xue</a>
+        </div>
+        <div class="repo-meta">
+          <span class="meta-badge"><span class="star-icon">&#9733;</span> 976</span>
+          <span class="meta-badge"><span class="lang-dot lang-typst"></span> Typst</span>
+          <span class="meta-badge">Dec 4</span>
+        </div>
+      </div>
+      <div class="repo-desc">Free-to-read AI and LLM math textbook aimed at high-school level. Built with Typst and interactive labs. Bilingual English/Chinese.</div>
+      <div class="repo-insight">Demand for accessible AI education far outstrips supply. A well-structured, free textbook that covers both the math and the intuition is a genuine public good.</div>
+    </div>
+
+  </div>
+
+  <!-- HONORABLE MENTIONS -->
+  <div id="tab-mentions" class="tab-content">
+    <div class="section-header">
+      <h2>Honorable Mentions</h2>
+    </div>
+
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;">
+      <table class="mentions-table">
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th style="text-align: right;">Stars</th>
+            <th>What It Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/DominikScholz/walzer" target="_blank" rel="noopener">DominikScholz/walzer</a></td>
+            <td class="stars-cell">980</td>
+            <td>The three.js of audio &mdash; write songs in JavaScript, play them anywhere</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/wzc520pyfm/open-intelligent-ui" target="_blank" rel="noopener">wzc520pyfm/open-intelligent-ui</a></td>
+            <td class="stars-cell">762</td>
+            <td>Generative UI without a component catalog &mdash; model builds pages from DESIGN.md</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/onuncapca1973/patchmind-free-api-for-blender" target="_blank" rel="noopener">onuncapca1973/patchmind-free-api-for-blender</a></td>
+            <td class="stars-cell">718</td>
+            <td>Free AI for Blender &mdash; region-select, retexture, restyle</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/DicSeek/gemlatch" target="_blank" rel="noopener">DicSeek/gemlatch</a></td>
+            <td class="stars-cell">496</td>
+            <td>Save 80&ndash;90% agent quota with Gemini Web workers</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/ArtificialAnalysis/Tokedex" target="_blank" rel="noopener">ArtificialAnalysis/Tokedex</a></td>
+            <td class="stars-cell">303</td>
+            <td>Open-source LLM gateway and router for Claude Code, Codex, and custom agents</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Data sourced from GitHub Search API on 2026-12-21. Star counts are point-in-time and may change.
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.nav-tab').forEach(function(el) { el.classList.remove('active'); });
+    document.getElementById('tab-' + id).classList.add('active');
+    var tabs = document.querySelectorAll('.nav-tab');
+    var map = { 'take': 0, '7day': 1, '30day': 2, 'mentions': 3 };
+    if (map[id] !== undefined) tabs[map[id]].classList.add('active');
+  }
+</script>
+
+</body>
+</html>
