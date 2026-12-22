@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-22</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-dim: #1f3a5f;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --purple: #bc8cff;
+    --orange: #f0883e;
+    --tag-bg: #1f2937;
+    --tag-text: #9ca3af;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  header {
+    padding: 40px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  header .date {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .editors-take {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 40px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .editors-take h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .editors-take p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .section-header .badge {
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 12px;
+  }
+
+  .repo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 12px;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+  }
+
+  .repo-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+
+  .repo-card .rank {
+    position: absolute;
+    top: 20px;
+    left: -1px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px 2px 8px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .repo-card .top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding-left: 36px;
+  }
+
+  .repo-card .repo-name {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .repo-card .repo-name a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .repo-card .repo-name a:hover {
+    text-decoration: underline;
+  }
+
+  .repo-card .stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--yellow);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  .repo-card .description {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    padding-left: 36px;
+    margin-bottom: 10px;
+  }
+
+  .repo-card .meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-left: 36px;
+    flex-wrap: wrap;
+  }
+
+  .repo-card .lang {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .repo-card .lang .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .dot-swift { background: #F05138; }
+  .dot-python { background: #3572A5; }
+  .dot-rust { background: #DEA584; }
+  .dot-typescript { background: #3178C6; }
+  .dot-go { background: #00ADD8; }
+  .dot-javascript { background: #F1E05A; }
+
+  .section-gap { margin-top: 48px; }
+
+  .honorable {
+    margin-top: 48px;
+  }
+
+  .honorable h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mention {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mention:last-child { border-bottom: none; }
+
+  .mention .mention-stars {
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: right;
+    padding-top: 2px;
+  }
+
+  .mention .mention-body a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .mention .mention-body a:hover { text-decoration: underline; }
+
+  .mention .mention-body p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  footer {
+    margin-top: 48px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 12px; }
+    header { padding: 24px 0 16px; }
+    header h1 { font-size: 22px; }
+    .editors-take { padding: 16px; }
+    .repo-card .top-row { flex-direction: column; gap: 4px; }
+    .repo-card .stars { margin-left: 36px; }
+    .repo-card .meta { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Trending AI Repos</h1>
+    <div class="date">December 22, 2026 &middot; Weekly digest</div>
+  </header>
+
+  <div class="editors-take">
+    <h2>Editor's Take</h2>
+    <p>The coding-agent infrastructure stack is consolidating fast. This week alone brought a Rust-native harness (fcode), an open-source AI software engineer (OpenDevv), and Sakana AI's modular coding agent &mdash; each with MCP baked in. The bigger signal is in the 30-day window: the repos gaining real traction are not agents themselves but the plumbing beneath them &mdash; shared context systems (mirabase), document retrieval layers (pdfctx), agent-aware PCB design tools (kelvin). MCP has become the assumed interface for any developer tool that expects an AI caller. Meanwhile, local inference keeps pushing lower: a 35B model at 186 tok/s on 8GB VRAM, offline Android research with Gemma 4 on a Pixel NPU, and a macOS utility that reroutes Siri through any frontier model. The gap between cloud-only AI and what runs on a laptop is closing month by month.</p>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <span class="badge">Last 7 days</span>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#1</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/yushu-ing/MacOverseas">yushu-ing/MacOverseas</a></div>
+      <div class="stars">&#9733; 1,302</div>
+    </div>
+    <div class="description">macOS utility that unlocks Apple Intelligence, routes Siri through Claude/DeepSeek/GPT/Gemini, and enables Apple News and global maps. Liquid Glass UI.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-swift"></span> Swift</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#2</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/KhairallahA/awesome-free-ai">KhairallahA/awesome-free-ai</a></div>
+      <div class="stars">&#9733; 533</div>
+    </div>
+    <div class="description">Curated directory of 142 verified free AI services, 94 free LLM APIs, and 110 zero-cost model endpoints. Each entry lists limits and catches.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-python"></span> Python</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#3</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/ftooling/fcode">ftooling/fcode</a></div>
+      <div class="stars">&#9733; 205</div>
+    </div>
+    <div class="description">Native Rust coding-agent harness with CLI, Ratatui TUI, Tauri v2 desktop app, MCP, ACP, and a built-in /swarm command for multi-agent runs.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-rust"></span> Rust</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#4</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/morel-ai-lab/morel-flash">morel-ai-lab/morel-flash</a></div>
+      <div class="stars">&#9733; 117</div>
+    </div>
+    <div class="description">Open linear-time language model from MoreL AI. Uses delta-rule matrix memory with decay gating and half sliding-window attention. ROCm support.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-python"></span> Python</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#5</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/appergb/Qwen4-8G-Turbo">appergb/Qwen4-8G-Turbo</a></div>
+      <div class="stars">&#9733; 91</div>
+    </div>
+    <div class="description">Runs the flagship Qwen4 35B uncensored on 8GB VRAM at 186 tok/s. 1M context, 99.8% prefix cache hit rate, OpenAI-compatible API.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-python"></span> Python</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#6</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/AutonomOps/OpenDevv">AutonomOps/OpenDevv</a></div>
+      <div class="stars">&#9733; 82</div>
+    </div>
+    <div class="description">Open-source personal AI software engineer. Code graph, code search, PR review, local LLM support via Ollama, Electron desktop app.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-typescript"></span> TypeScript</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#7</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/ratneshjha/Clapboard">ratneshjha/Clapboard</a></div>
+      <div class="stars">&#9733; 77</div>
+    </div>
+    <div class="description">Turns a story into a storyboard, stills, and AI video clips using ComfyUI and a local LLM. Supports Gemma 4, Qwen4, Minimax, and Ideogram.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-python"></span> Python</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#8</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/Matieusz0/Commonplace">Matieusz0/Commonplace</a></div>
+      <div class="stars">&#9733; 61</div>
+    </div>
+    <div class="description">Offline AI research assistant for Android. Answers from Wikipedia with citations. Gemma 4 on the Pixel 10 Tensor NPU. No network needed.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-rust"></span> Rust</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#9</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/NitpickCode/Nitpick">NitpickCode/Nitpick</a></div>
+      <div class="stars">&#9733; 57</div>
+    </div>
+    <div class="description">Open-source AI code reviewer focused on real bugs and security leaks. GitHub Action, CLI, and npm package. Zero-nitpick philosophy.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-typescript"></span> TypeScript</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#10</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/Limbo0x01/osm">Limbo0x01/osm</a></div>
+      <div class="stars">&#9733; 57</div>
+    </div>
+    <div class="description">Terminal AI agent for bug bounty, pentesting, and CTF. Sandboxed commands, any model (local or API), learns from its wins. Pure Go, zero deps.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-go"></span> Go</div>
+    </div>
+  </div>
+
+  <div class="section-gap">
+    <div class="section-header">
+      <h2>Top 5</h2>
+      <span class="badge">Last 30 days</span>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#1</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/future-agi/omega">future-agi/omega</a></div>
+      <div class="stars">&#9733; 2,673</div>
+    </div>
+    <div class="description">Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams. Apache-2.0.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-typescript"></span> TypeScript</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#2</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/51bodila/awesome-chatgpt-trading">51bodila/awesome-chatgpt-trading</a></div>
+      <div class="stars">&#9733; 1,224</div>
+    </div>
+    <div class="description">Two paths: learn quant trading from zero, or trade now with a team of AI agents. Backtests, bull vs bear committee, paper and live trading on Alpaca.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-python"></span> Python</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#3</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/mirabase/mirabase">mirabase/mirabase</a></div>
+      <div class="stars">&#9733; 1,131</div>
+    </div>
+    <div class="description">Open-source context system for AI agents. Agentic Dropbox with memory: people and agents share versioned files and knowledge with cited context.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-typescript"></span> TypeScript</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#4</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/StanislavV01/pdfctx">StanislavV01/pdfctx</a></div>
+      <div class="stars">&#9733; 1,058</div>
+    </div>
+    <div class="description">Document retrieval for AI agents (PDF, Word, PowerPoint, HTML). 97% FinanceBench accuracy with no LLM at indexing. Local MCP server, ~50 ms search.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-python"></span> Python</div>
+    </div>
+  </div>
+
+  <div class="repo-card">
+    <div class="rank">#5</div>
+    <div class="top-row">
+      <div class="repo-name"><a href="https://github.com/hridaya423/kelvin">hridaya423/kelvin</a></div>
+      <div class="stars">&#9733; 794</div>
+    </div>
+    <div class="description">Free open-source PCB design tool that opens KiCad 10 projects, with an MCP server so AI agents can design circuit boards. Rust + wgpu.</div>
+    <div class="meta">
+      <div class="lang"><span class="dot dot-rust"></span> Rust</div>
+    </div>
+  </div>
+
+  <div class="honorable">
+    <h3>Honorable Mentions (30-day)</h3>
+
+    <div class="mention">
+      <div class="mention-stars">&#9733; 781</div>
+      <div class="mention-body">
+        <a href="https://github.com/wzc520pyfm/open-intelligent-ui">wzc520pyfm/open-intelligent-ui</a>
+        <p>Generative UI without a component catalog; the model builds pages from UI SDK and DESIGN.md.</p>
+      </div>
+    </div>
+
+    <div class="mention">
+      <div class="mention-stars">&#9733; 740</div>
+      <div class="mention-body">
+        <a href="https://github.com/mocasus/unprompted">mocasus/unprompted</a>
+        <p>Art-directed web design engine and anti-slop filter for AI coding agents. 7 WCAG-checked archetypes, Tailwind v4, 6-tool MCP server.</p>
+      </div>
+    </div>
+
+    <div class="mention">
+      <div class="mention-stars">&#9733; 724</div>
+      <div class="mention-body">
+        <a href="https://github.com/clipy-recorder/video-to-markdown">clipy-recorder/video-to-markdown</a>
+        <p>Convert any video to markdown for AI agents: YouTube, Loom, or MP4 to timestamped transcript with screenshots.</p>
+      </div>
+    </div>
+
+    <div class="mention">
+      <div class="mention-stars">&#9733; 577</div>
+      <div class="mention-body">
+        <a href="https://github.com/agnogad/ohmyrust">agnogad/ohmyrust</a>
+        <p>AI coding agent skill and CLI toolkit for Rust build caching, fast iteration, strict Clippy lints, and verified porting.</p>
+      </div>
+    </div>
+
+    <div class="mention">
+      <div class="mention-stars">&#9733; 509</div>
+      <div class="mention-body">
+        <a href="https://github.com/DicSeek/gemlatch">DicSeek/gemlatch</a>
+        <p>Gemini Web MCP gateway that saves 80-90% of main-agent quota. Up to 8 parallel workers, single Rust binary.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Generated 2026-12-22 by the Trending GitHub Repos routine. Star counts as of search time.
+  </footer>
+</div>
+</body>
+</html>
