@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-25</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --gold: #d2a038;
+    --green: #3fb950;
+    --purple: #bc8cff;
+    --tag-bg: #1f6feb18;
+    --tag-border: #1f6feb44;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .date-badge {
+    display: inline-block;
+    background: var(--accent-subtle);
+    border: 1px solid var(--tag-border);
+    color: var(--accent);
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .editors-take {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .editors-take::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    border-radius: 12px 12px 0 0;
+  }
+  .editors-take h2 {
+    color: var(--gold);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+  .editors-take p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .section-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-header .window-tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+  }
+  .repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .repo-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .repo-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .rank-top { background: linear-gradient(135deg, #d2a038, #f0c040); color: #000; }
+  .rank-mid { background: var(--accent-subtle); color: var(--accent); border: 1px solid var(--tag-border); }
+  .repo-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .repo-name a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .repo-name a:hover { text-decoration: underline; }
+  .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .stars svg { width: 14px; height: 14px; fill: var(--gold); }
+  .repo-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 0.4rem;
+  }
+  .repo-meta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+  }
+  .meta-tag {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    color: var(--accent);
+  }
+  .lang-tag {
+    background: #3fb95018;
+    border-color: #3fb95044;
+    color: var(--green);
+  }
+  footer {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 1rem; }
+    h1 { font-size: 1.5rem; }
+    .repo-card { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="date-badge">December 25, 2026</div>
+    <h1>Trending AI Repos</h1>
+    <p class="subtitle">Weekly intelligence brief on the most-starred new AI repositories</p>
+  </header>
+
+  <div class="editors-take">
+    <h2>Editor's Take</h2>
+    <p>Christmas Day 2026, and the AI ecosystem is unwrapping itself from the cloud. Five of this week's top ten repos run inference or agent loops entirely on-device — Apple Silicon, bare-metal phones, local voice studios — with no API key in sight. The month's runaway hit, Freefall (42k stars in ten days), is an open-source clone of OpenAI's Skydive desktop agent, confirming that "voice + screen control" is the interaction pattern the market actually wants. Meanwhile, the agent-tooling layer is fragmenting fast: PCP proposes URLs as the universal agent-to-tool protocol (deliberately ignoring MCP), while AgentAudit scans repos for the security holes that this new tool surface creates. The pattern is clear: local-first inference, multimodal agent UIs, and the security tooling to keep it all from going sideways.</p>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <div class="line"></div>
+    <span class="window-tag">7-day window</span>
+  </div>
+
+  <div class="repo-list">
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-top">1</span>
+          <span class="repo-name"><a href="https://github.com/PycKamil/skyfall" target="_blank" rel="noopener">PycKamil/skyfall</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>2,703</span>
+      </div>
+      <p class="repo-desc">Local-first macOS computer-use agent powered by Gemma and Apple Core AI. Understands your screen and proposes actions without sending data to the cloud. The on-device agent wave now has a polished reference app.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Swift</span>
+        <span class="meta-tag">on-device</span>
+        <span class="meta-tag">computer-use</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-top">2</span>
+          <span class="repo-name"><a href="https://github.com/yetone/alma" target="_blank" rel="noopener">yetone/alma</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>2,059</span>
+      </div>
+      <p class="repo-desc">Cross-platform AI agent harness and GUI client (macOS, Windows, Linux, iOS, Android). Written in Go, designed as the front-end for the herdr agent runtime.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Go</span>
+        <span class="meta-tag">agent-harness</span>
+        <span class="meta-tag">cross-platform</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-top">3</span>
+          <span class="repo-name"><a href="https://github.com/Sudhendra/pretrain-index" target="_blank" rel="noopener">Sudhendra/pretrain-index</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>1,799</span>
+      </div>
+      <p class="repo-desc">Markdown-first pre-training knowledge base and lite-graph: 354 model specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, with REST/Scalar API and MCP server.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">TypeScript</span>
+        <span class="meta-tag">knowledge-base</span>
+        <span class="meta-tag">MCP</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">4</span>
+          <span class="repo-name"><a href="https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop" target="_blank" rel="noopener">xingrui7878-crypto/LokoSpace-AI-Desktop</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>1,047</span>
+      </div>
+      <p class="repo-desc">Enterprise Forward Deployed Engineering (FDE) platform with multi-agent collaboration, AI plugin marketplace, on-premises deployment, and edge AI appliance support.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">TypeScript</span>
+        <span class="meta-tag">multi-agent</span>
+        <span class="meta-tag">enterprise</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">5</span>
+          <span class="repo-name"><a href="https://github.com/thom-heinrich/piratecontextprotocol" target="_blank" rel="noopener">thom-heinrich/piratecontextprotocol</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>791</span>
+      </div>
+      <p class="repo-desc">PCP (Pirate Context Protocol): connect any LLM to anything you control via a URL. No plugin, SDK, or vendor approval. Writes over GET because opening a link is the one thing every AI agent can do.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Python</span>
+        <span class="meta-tag">protocol</span>
+        <span class="meta-tag">agent-to-agent</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">6</span>
+          <span class="repo-name"><a href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener">erfanzar/inferrax</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>704</span>
+      </div>
+      <p class="repo-desc">Independent Rust + Metal 4.1 LLM inference engine for Apple Silicon. Runs 95B MoE models in ~23 GiB RAM with speculative decoding. A serious local-inference contender.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Rust</span>
+        <span class="meta-tag">inference</span>
+        <span class="meta-tag">Apple Silicon</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">7</span>
+          <span class="repo-name"><a href="https://github.com/Hajimi0721owo/HachiMic" target="_blank" rel="noopener">Hajimi0721owo/HachiMic</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>270</span>
+      </div>
+      <p class="repo-desc">Local voice studio for AI agents: voice cloning, line-by-line dubbing, and real-time voice chat on Mac MLX or Windows CUDA. Bridges the gap between text-based agents and spoken interaction.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Python</span>
+        <span class="meta-tag">voice-cloning</span>
+        <span class="meta-tag">TTS</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">8</span>
+          <span class="repo-name"><a href="https://github.com/RNA4219/NemoSand" target="_blank" rel="noopener">RNA4219/NemoSand</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>257</span>
+      </div>
+      <p class="repo-desc">Zero-copy cross-tokenizer, cross-architecture Conditional Memory (Engram) grafting onto frozen LLMs. Demonstrated DeepSeek-V4.1 196.6B Engram transplanted to NemoChonk-Nano-95B.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Python</span>
+        <span class="meta-tag">model-grafting</span>
+        <span class="meta-tag">MoE</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">9</span>
+          <span class="repo-name"><a href="https://github.com/abdelrahmanwesamgad/agentaudit" target="_blank" rel="noopener">abdelrahmanwesamgad/agentaudit</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>247</span>
+      </div>
+      <p class="repo-desc">Security scanner for repos before you open them: hidden auto-run tasks, disguised malware, hooks, risky MCP servers, agent permissions, exposed keys. Read-only Rust binary with no dependencies.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Rust</span>
+        <span class="meta-tag">security</span>
+        <span class="meta-tag">agent-safety</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">10</span>
+          <span class="repo-name"><a href="https://github.com/quanliew28/baremetal.llm" target="_blank" rel="noopener">quanliew28/baremetal.llm</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>236</span>
+      </div>
+      <p class="repo-desc">Deleted the operating system and the phone still runs an LLM. A Rust kernel that boots a POCO F3 straight into Qwen3.5 — no Linux, no Android. Also runs in QEMU and as an Android app.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Rust</span>
+        <span class="meta-tag">bare-metal</span>
+        <span class="meta-tag">on-device</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 5</h2>
+    <div class="line"></div>
+    <span class="window-tag">30-day window</span>
+  </div>
+
+  <div class="repo-list">
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-top">1</span>
+          <span class="repo-name"><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">walidboulanouar/freefall</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>42,865</span>
+      </div>
+      <p class="repo-desc">The open-source alternative to OpenAI Skydive. Voice plus screen agent for macOS that works with any model. The month's breakout hit, proving "talk to your computer" is the interaction model people actually want.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Python</span>
+        <span class="meta-tag">voice-agent</span>
+        <span class="meta-tag">screen-agent</span>
+        <span class="meta-tag">macOS</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-top">2</span>
+          <span class="repo-name"><a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">HKUDS/Game-Anything</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>9,315</span>
+      </div>
+      <p class="repo-desc">Play Games, Learn Anything. AI-generated browser games for education, combining agentic AI with reinforcement learning environments. From HKU's Data Science lab.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">JavaScript</span>
+        <span class="meta-tag">edtech</span>
+        <span class="meta-tag">game-generation</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-top">3</span>
+          <span class="repo-name"><a href="https://github.com/51bodila/all-uncensored-ai" target="_blank" rel="noopener">51bodila/all-uncensored-ai</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>8,612</span>
+      </div>
+      <p class="repo-desc">One command checks your device, picks the best-ranked model, installs and tunes it in Ollama. Free, offline, private. The "just works" on-ramp for local AI.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Python</span>
+        <span class="meta-tag">local-ai</span>
+        <span class="meta-tag">Ollama</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">4</span>
+          <span class="repo-name"><a href="https://github.com/mrnote-ai/MRNote" target="_blank" rel="noopener">mrnote-ai/MRNote</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>4,300</span>
+      </div>
+      <p class="repo-desc">Next-gen AI workspace that merges writing, drawing, planning, and real Word/Excel/PowerPoint/PDF editing. Built on open-source editors with CRDT collaboration. Grew from MR Office (5k+ stars).</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">TypeScript</span>
+        <span class="meta-tag">workspace</span>
+        <span class="meta-tag">office-suite</span>
+      </div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-card-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+          <span class="rank rank-mid">5</span>
+          <span class="repo-name"><a href="https://github.com/codeWithNitish01/OpenUltron" target="_blank" rel="noopener">codeWithNitish01/OpenUltron</a></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>3,930</span>
+      </div>
+      <p class="repo-desc">Voice AI assistant for Windows and Android, for $0. Talk to it, or let Pilot use your PC or phone for you. Asks before anything risky. Built on Stanford's OpenJarvis.</p>
+      <div class="repo-meta">
+        <span class="meta-tag lang-tag">Python</span>
+        <span class="meta-tag">voice-assistant</span>
+        <span class="meta-tag">Windows</span>
+        <span class="meta-tag">Android</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Generated by the Trending GitHub Repos routine on 2026-12-25</p>
+  </footer>
+</div>
+</body>
+</html>
