@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-27</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --gold: #f0c040;
+    --green: #3fb950;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --tag-bg: #1f6feb18;
+    --tag-border: #1f6feb44;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 0 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  header h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+  header .date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  header .pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .editors-take {
+    background: linear-gradient(135deg, #1f6feb11, #bc8cff08);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .editors-take h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .editors-take p {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .section-header .badge {
+    background: var(--accent-subtle);
+    border: 1px solid var(--tag-border);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .repo-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 3rem; }
+
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.15s, background 0.15s;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1rem;
+    align-items: start;
+  }
+  .repo-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+
+  .rank {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: 0.1rem;
+  }
+  .rank.top3 { color: var(--gold); }
+
+  .repo-info { min-width: 0; }
+  .repo-name {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .repo-name a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .repo-name a:hover { text-decoration: underline; }
+  .repo-desc {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-top: 0.35rem;
+    line-height: 1.6;
+  }
+
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    padding-top: 0.15rem;
+  }
+  .stars svg { width: 14px; height: 14px; fill: var(--gold); }
+
+  .notable-section { margin-bottom: 3rem; }
+  .notable-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 1rem;
+    transition: border-color 0.15s;
+  }
+  .notable-card:hover { border-color: var(--purple); }
+  .notable-info { min-width: 0; }
+  .notable-name a { color: var(--purple); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+  .notable-name a:hover { text-decoration: underline; }
+  .notable-desc { color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem; }
+  .notable-stars { color: var(--orange); font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 1rem; }
+    .repo-card { grid-template-columns: 2rem 1fr; gap: 0.75rem; padding: 1rem; }
+    .stars { grid-column: 2; padding-top: 0; }
+    header h1 { font-size: 1.35rem; }
+    .notable-card { flex-direction: column; gap: 0.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Trending AI Repositories</h1>
+  <div class="date"><span class="pulse"></span>December 27, 2026 &middot; Weekly Brief</div>
+</header>
+
+<section class="editors-take">
+  <h2><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M8 1L10.1 5.3L15 6L11.5 9.4L12.3 14.3L8 12L3.7 14.3L4.5 9.4L1 6L5.9 5.3L8 1Z" fill="#58a6ff"/></svg> Editor's Take</h2>
+  <p>The week between Christmas tells you what builders do when managers stop asking for status updates: they build agent infrastructure. The month's breakout, <strong>future-agi/omega</strong> at 6,300 stars, is not another chatbot wrapper &mdash; it is a framework for agents that run for days, improve themselves, and coordinate teams. That vision has pulled two independent recursive-self-improvement projects into the same 30-day window. Meanwhile the &ldquo;run it locally&rdquo; movement quietly matured: <strong>inferrax</strong> pushes 95B MoE models through 23 GiB on Apple Silicon, <strong>strata</strong> auto-tunes inference on consumer hardware, and <strong>plinth</strong> picks the right engine for you. The week's sleeper is <strong>AnywhereMCP</strong> &mdash; a Rust MCP gateway with human-in-the-loop approvals &mdash; which suggests MCP is graduating from protocol curiosity to production middleware. Memory keeps climbing the stack: <strong>brain_core</strong> treats agent memory as access-controlled infrastructure, not an afterthought. If your 2027 roadmap still treats agents as stateless request handlers, this week's data says you are already behind.</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <h2>Top 10 &mdash; Last 7 Days</h2>
+    <span class="badge">Dec 20 &ndash; 27</span>
+  </div>
+  <ol class="repo-list">
+
+    <li class="repo-card">
+      <div class="rank top3">1</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/Mukicheung/SymHost" target="_blank" rel="noopener">Mukicheung/SymHost</a></div>
+        <div class="repo-desc">Personal AI OS with a three-pane concurrent agent workbench, AI Town desktop, iOS 26 Liquid Glass cockpit, and local SQLite FTS5 memory. The most opinionated take on &ldquo;agent as operating system&rdquo; to ship this week.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 240</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank top3">2</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/vixhal-baraiya/microgpt-blood" target="_blank" rel="noopener">vixhal-baraiya/microgpt-blood</a></div>
+        <div class="repo-desc">Trains and runs a GPT in pure, dependency-free Blood. No frameworks, no imports, just the math. A teaching artifact and an early signal that the Blood language community is exploring ML seriously.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 122</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank top3">3</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/farrashaykar/AnywhereMCP" target="_blank" rel="noopener">farrashaykar/AnywhereMCP</a></div>
+        <div class="repo-desc">Self-hosted MCP gateway in Rust. Connects AI agents to dev machines and servers through secure tunnels with configurable permissions, human approvals, shared memory, and extensible automation. MCP as production middleware.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 104</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">4</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/youpi0214/local-llm-lab" target="_blank" rel="noopener">youpi0214/local-llm-lab</a></div>
+        <div class="repo-desc">Agent-guided toolkit for building, deploying, benchmarking, and maintaining local-first AI infrastructure. Covers hardware discovery through hybrid coding orchestration.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 104</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">5</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/GenesysBrainLLD/brain_core" target="_blank" rel="noopener">GenesysBrainLLD/brain_core</a></div>
+        <div class="repo-desc">Private memory infrastructure for AI agents. Fine-grained access control, traceable sources, built-in data masking. Treats agent memory as a first-class access-controlled system rather than an append-only log.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 81</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">6</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/haggair/agentic-ai-course" target="_blank" rel="noopener">haggair/agentic-ai-course</a></div>
+        <div class="repo-desc">Lecture slides for &ldquo;Agentic AI: From First Principles to Production&rdquo; based on arXiv:2606.24937. CC BY-SA 4.0 licensed. Best freely available academic treatment of the agent engineering stack.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 43</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">7</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/YuyanYYt/AirCue" target="_blank" rel="noopener">YuyanYYt/AirCue</a></div>
+        <div class="repo-desc">Native macOS 14+ menu-bar agent combining real-time voice and vision via Swift, Rust, and WebRTC Live. Dual-brain architecture claims ~85% parity with Skydive. A polished local-first desktop agent.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 33</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">8</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/fonoster/answr" target="_blank" rel="noopener">fonoster/answr</a></div>
+        <div class="repo-desc">Ahead-of-Time compiler and runtime for voice AI agents. The LLM and voice do their work before the call starts, eliminating latency at conversation time. A novel architecture for voice automation.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 19</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">9</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/sandie6291/opencursor-ai-coding-agent" target="_blank" rel="noopener">sandie6291/opencursor-ai-coding-agent</a></div>
+        <div class="repo-desc">Open-source, Cursor-inspired coding assistant with codebase indexing, multi-file editing, and autonomous task execution. Pluggable LLM backends, no vendor lock-in.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 18</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">10</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/VisionAIx/agentrypoint" target="_blank" rel="noopener">VisionAIx/agentrypoint</a></div>
+        <div class="repo-desc">Tests whether an AI agent can buy from your store in a real browser and reports what stops it. Early infrastructure for agent-accessible commerce.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 13</div>
+    </li>
+
+  </ol>
+</section>
+
+<section>
+  <div class="section-header">
+    <h2>Top 5 &mdash; Last 30 Days</h2>
+    <span class="badge">Nov 27 &ndash; Dec 27</span>
+  </div>
+  <ol class="repo-list">
+
+    <li class="repo-card">
+      <div class="rank top3">1</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/future-agi/omega" target="_blank" rel="noopener">future-agi/omega</a></div>
+        <div class="repo-desc">Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams. Apache-2.0 licensed. The month's breakout project and the clearest bet that agents need multi-day continuity.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 6,304</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank top3">2</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener">erfanzar/inferrax</a></div>
+        <div class="repo-desc">Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon. Runs 95B MoE models in roughly 23 GiB RAM. Local inference without the Python overhead.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 861</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank top3">3</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/MassLab-SII/WorldAAKit" target="_blank" rel="noopener">MassLab-SII/WorldAAKit</a></div>
+        <div class="repo-desc">WorldAA's unified evaluation toolkit spanning visual understanding, video generation, interactive world response, and robotic control. The first serious cross-domain benchmark for world models.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 814</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">4</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/garcia-kai/coge" target="_blank" rel="noopener">garcia-kai/coge</a></div>
+        <div class="repo-desc">A private AI coding assistant that runs local models and answers questions about your codebase. No cloud dependency. Codebase-aware AI without sending your code anywhere.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 553</div>
+    </li>
+
+    <li class="repo-card">
+      <div class="rank">5</div>
+      <div class="repo-info">
+        <div class="repo-name"><a href="https://github.com/casoukmilert/strata" target="_blank" rel="noopener">casoukmilert/strata</a></div>
+        <div class="repo-desc">One-click install for running large AI models on consumer hardware. Auto-tuned inference runtime for Windows, Linux, and Mac. The &ldquo;just works&rdquo; approach to local inference.</div>
+      </div>
+      <div class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg> 375</div>
+    </li>
+
+  </ol>
+</section>
+
+<section class="notable-section">
+  <div class="section-header">
+    <h2>Also Notable This Month</h2>
+    <span class="badge">Honorable Mentions</span>
+  </div>
+
+  <div class="notable-card">
+    <div class="notable-info">
+      <div class="notable-name"><a href="https://github.com/DeepNeuron/open-recursion" target="_blank" rel="noopener">DeepNeuron/open-recursion</a></div>
+      <div class="notable-desc">Framework for recursive self-improvement and verifiable intelligence evolution. &ldquo;Nobody gets root&rdquo; &mdash; safe recursive AI with preserved human agency.</div>
+    </div>
+    <div class="notable-stars">319</div>
+  </div>
+
+  <div class="notable-card">
+    <div class="notable-info">
+      <div class="notable-name"><a href="https://github.com/sc117-labs/plinth" target="_blank" rel="noopener">sc117-labs/plinth</a></div>
+      <div class="notable-desc">Pick a Hugging Face model, Plinth picks the engine (llama.cpp, Strata, PolyStrata, Basalt) and serves compatible APIs. The inference-engine selection problem, solved.</div>
+    </div>
+    <div class="notable-stars">240</div>
+  </div>
+
+  <div class="notable-card">
+    <div class="notable-info">
+      <div class="notable-name"><a href="https://github.com/nullthrix/AgentsAllTheThings" target="_blank" rel="noopener">nullthrix/AgentsAllTheThings</a></div>
+      <div class="notable-desc">AI-assisted bug bounty operating framework with persistent knowledge. Not a vulnerability scanner &mdash; an operational framework that learns across engagements.</div>
+    </div>
+    <div class="notable-stars">136</div>
+  </div>
+
+  <div class="notable-card">
+    <div class="notable-info">
+      <div class="notable-name"><a href="https://github.com/openJiuwen-ai/co-rsi" target="_blank" rel="noopener">openJiuwen-ai/co-rsi</a></div>
+      <div class="notable-desc">Recursive self-improvement for agents, models, and harnesses under consistent evaluation and cost constraints. The second RSI framework this month &mdash; the field is converging.</div>
+    </div>
+    <div class="notable-stars">133</div>
+  </div>
+
+  <div class="notable-card">
+    <div class="notable-info">
+      <div class="notable-name"><a href="https://github.com/aninstein/openskydive" target="_blank" rel="noopener">aninstein/openskydive</a></div>
+      <div class="notable-desc">Real-time voice assistant for macOS with local vision models and agent CLI/MCP integration. Bridges desktop automation and AI agents.</div>
+    </div>
+    <div class="notable-stars">114</div>
+  </div>
+
+</section>
+
+<footer>
+  <p>Complete scan &middot; Data sourced from GitHub Search API on 2026-12-27 UTC</p>
+  <p>Star counts reflect the moment of query &middot; Mirror/fork repos excluded</p>
+  <p>Generated by the Trending GitHub Repos routine</p>
+</footer>
+
+</div>
+</body>
+</html>
