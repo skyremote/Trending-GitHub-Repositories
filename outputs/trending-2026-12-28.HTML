@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-28</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --gold: #f0c000;
+    --green: #3fb950;
+    --purple: #bc8cff;
+    --orange: #f0883e;
+    --rank-bg: #1f6feb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+  header {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+  header .date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  .badge-weekly { background: var(--accent-subtle); color: var(--accent); border: 1px solid #1f6feb55; }
+  .badge-monthly { background: #f0883e18; color: var(--orange); border: 1px solid #f0883e44; }
+  .editors-take {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .editors-take::before {
+    content: 'EDITOR\'S TAKE';
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .editors-take p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .section-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    transition: border-color 0.15s, background 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .repo-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .rank {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .rank-weekly { background: var(--rank-bg); color: #fff; }
+  .rank-monthly { background: var(--orange); color: #fff; }
+  .repo-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .repo-info h3 .name { color: var(--accent); }
+  .repo-info .desc {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .repo-info .lang {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: #30363d44;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+  }
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--gold);
+    white-space: nowrap;
+    padding-top: 0.2rem;
+  }
+  .stars svg { flex-shrink: 0; }
+  footer {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+  footer p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 1rem; }
+    .repo-card {
+      grid-template-columns: 2rem 1fr;
+      gap: 0.75rem;
+    }
+    .stars {
+      grid-column: 2;
+      padding-top: 0;
+    }
+    header h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Trending AI Repos</h1>
+    <div class="date">December 28, 2026 &mdash; Weekly Brief</div>
+  </header>
+
+  <div class="editors-take">
+    <p>Desktop agents became the year's closing theme. Freefall hit 45k stars in two weeks as the open-source answer to OpenAI Skydive, and three other computer-use projects followed it up the chart in the same window. The pattern: voice-in, clicks-out is the new default interface for local AI, and the race is over who owns the loop between your screen and your model. Meanwhile, agents are absorbing entire tool categories. Sculta replaces headless Blender for 3D, Zword replaces IDA for reverse engineering, ai-pentest replaces manual OWASP scans. These are not wrappers &mdash; they are purpose-built engines that assume the caller is a model, not a person. If you are building tools that still require a human to hold the steering wheel, you are designing for a shrinking audience. One bright spot of self-awareness: SlopSans, a font that underlines AI clich&eacute;s as you type, went viral.</p>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 10 <span class="badge badge-weekly">Last 7 Days</span></h2>
+    <div class="line"></div>
+  </div>
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/yetone/alma" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">1</div>
+      <div class="repo-info">
+        <h3><span class="name">yetone/alma</span></h3>
+        <div class="desc">AI agent harness and cross-platform GUI client for herdr on macOS, Windows, Linux, iPhone and Android. Unifies agent management with a single interface.</div>
+        <span class="lang">Go</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        7,117
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/khang99kl/ai-pentest" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">2</div>
+      <div class="repo-info">
+        <h3><span class="name">khang99kl/ai-pentest</span></h3>
+        <div class="desc">AI-driven web security assessment toolkit with passive checks, SPA/JS AST endpoint enumeration, parameter fuzzing, and multi-format report export. Authorized-asset-only by design.</div>
+        <span class="lang">Python</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        1,244
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">3</div>
+      <div class="repo-info">
+        <h3><span class="name">erfanzar/inferrax</span></h3>
+        <div class="desc">Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon. Runs 95B MoE models in roughly 23 GiB RAM with no Python in the hot path.</div>
+        <span class="lang">Rust</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        974
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/gwevans/skills" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">4</div>
+      <div class="repo-info">
+        <h3><span class="name">gwevans/skills</span></h3>
+        <div class="desc">Curated collection of reusable skills for coding agents. A registry-style repo becoming the npm of agent capabilities.</div>
+        <span class="lang">&mdash;</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        795
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/context-dot-dev/slopsans" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">5</div>
+      <div class="repo-info">
+        <h3><span class="name">context-dot-dev/slopsans</span></h3>
+        <div class="desc">An OpenType font that underlines AI clich&eacute;s as you type. Try it locally in your browser. The community's self-correcting mechanism for slop, shipped as a typeface.</div>
+        <span class="lang">Python</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        724
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/AgentlyLabs/OpenFactory" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">6</div>
+      <div class="repo-info">
+        <h3><span class="name">AgentlyLabs/OpenFactory</span></h3>
+        <div class="desc">Open standard for AI factories. Connect Claude Code, Codex, Grok and more in one terminal with a unified agent orchestration layer.</div>
+        <span class="lang">JavaScript</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        628
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/Abomination81/magic-scraper" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">7</div>
+      <div class="repo-info">
+        <h3><span class="name">Abomination81/magic-scraper</span></h3>
+        <div class="desc">Local Python web scraper built for terminals and AI assistants. Extracts JSON and CSV from websites, APIs and documents with field tracing.</div>
+        <span class="lang">Python</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        603
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/cscsearching/ai-api-price-calculator" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">8</div>
+      <div class="repo-info">
+        <h3><span class="name">cscsearching/ai-api-price-calculator</span></h3>
+        <div class="desc">AI API proxy ranking and offline cost calculator. Compares pricing, latency and availability across GPT, Claude, Gemini and DeepSeek providers.</div>
+        <span class="lang">JavaScript</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        554
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/realMatthewhsu/folkbench-mcp" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">9</div>
+      <div class="repo-info">
+        <h3><span class="name">realMatthewhsu/folkbench-mcp</span></h3>
+        <div class="desc">MCP server for benchmarking AI API providers from inside Claude Code, Codex, Cursor and VS Code. Measures availability, latency and cost per model.</div>
+        <span class="lang">TypeScript</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        510
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/putramartins6/opencode-ai" target="_blank" rel="noopener">
+      <div class="rank rank-weekly">10</div>
+      <div class="repo-info">
+        <h3><span class="name">putramartins6/opencode-ai</span></h3>
+        <div class="desc">Terminal-based AI coding agent with multi-model routing, repo-aware edits and scripted task automation. A Rust-native take on the coding-agent CLI.</div>
+        <span class="lang">Rust</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        448
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-header">
+    <h2>Top 5 <span class="badge badge-monthly">Last 30 Days</span></h2>
+    <div class="line"></div>
+  </div>
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">
+      <div class="rank rank-monthly">1</div>
+      <div class="repo-info">
+        <h3><span class="name">walidboulanouar/freefall</span></h3>
+        <div class="desc">The top open-source alternative to OpenAI Skydive. Talk, it clicks. Voice-plus-screen agent for macOS that works with any model. Provider-agnostic desktop control.</div>
+        <span class="lang">Python</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        45,553
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">
+      <div class="rank rank-monthly">2</div>
+      <div class="repo-info">
+        <h3><span class="name">wrong-nebula/sculta</span></h3>
+        <div class="desc">A 1.2 MB pure-Rust 3D modeling engine for AI agents. B-rep modeling, CLI, and MCP server as an independent alternative to headless Blender. Agents, not people, are the primary users.</div>
+        <span class="lang">Rust</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        40,571
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">
+      <div class="rank rank-monthly">3</div>
+      <div class="repo-info">
+        <h3><span class="name">HKUDS/Game-Anything</span></h3>
+        <div class="desc">Play games, learn anything. AI-powered game-based learning platform that turns educational content into interactive browser games. Research out of HKUDS.</div>
+        <span class="lang">JavaScript</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        9,742
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/51bodila/all-uncensored-ai" target="_blank" rel="noopener">
+      <div class="rank rank-monthly">4</div>
+      <div class="repo-info">
+        <h3><span class="name">51bodila/all-uncensored-ai</span></h3>
+        <div class="desc">One command checks your device, picks the best-ranked model, installs and tunes it in Ollama. The simplest path to local, unrestricted AI on your own hardware.</div>
+        <span class="lang">Python</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        8,916
+      </div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/sai2fast/zword" target="_blank" rel="noopener">
+      <div class="rank rank-monthly">5</div>
+      <div class="repo-info">
+        <h3><span class="name">sai2fast/zword</span></h3>
+        <div class="desc">The reverse engineering engine built for AI agents. Decompile whole binaries in seconds with every answer backed by the original bytes. A Rust-native replacement for traditional RE tools.</div>
+        <span class="lang">Rust</span>
+      </div>
+      <div class="stars">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+        6,941
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    <p>Data sourced from GitHub Search API on 2026-12-28. Star counts reflect the time of query.<br>
+    Some December 22 repos cluster at similar star counts, which may indicate coordinated promotion.<br>
+    Generated by the Trending GitHub Repos routine.</p>
+  </footer>
+</div>
+</body>
+</html>
