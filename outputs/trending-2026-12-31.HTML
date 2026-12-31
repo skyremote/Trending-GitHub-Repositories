@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2026-12-31</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --gold: #f0c040;
+    --green: #3fb950;
+    --tag-bg: #1f6feb18;
+    --tag-border: #1f6feb44;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+  header { margin-bottom: 2.5rem; }
+  .date-badge {
+    display: inline-block;
+    background: var(--accent-subtle);
+    border: 1px solid var(--tag-border);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle { color: var(--text-muted); font-size: 0.95rem; }
+  .editor-take {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .editor-take .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .section-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .section-header .pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+  }
+  .repo-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; }
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    transition: border-color 0.15s;
+    position: relative;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .repo-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+  }
+  .rank {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    min-width: 1.5rem;
+    padding-top: 0.15rem;
+  }
+  .rank.top3 { color: var(--gold); }
+  .repo-name a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .repo-name a:hover { text-decoration: underline; }
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .stars svg { width: 14px; height: 14px; fill: var(--gold); }
+  .repo-desc {
+    color: var(--text-muted);
+    font-size: 0.87rem;
+    line-height: 1.55;
+    margin-left: 1.75rem;
+  }
+  .repo-analysis {
+    color: var(--text);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin-left: 1.75rem;
+    margin-top: 0.35rem;
+    font-style: italic;
+    opacity: 0.85;
+  }
+  .lang-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    font-size: 0.7rem;
+    color: var(--accent);
+    padding: 0.1rem 0.5rem;
+    border-radius: 1rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-weight: 500;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 1.25rem 1rem; }
+    h1 { font-size: 1.4rem; }
+    .repo-card { padding: 0.85rem 1rem; }
+    .repo-desc, .repo-analysis { margin-left: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="date-badge">2026-12-31 UTC</div>
+    <h1>Trending AI Repos</h1>
+    <p class="subtitle">Daily brief — top new AI repositories by stars gained</p>
+  </header>
+
+  <div class="editor-take">
+    <div class="label">Editor's Take</div>
+    <p>The year closes with agents gaining hands. Six of the top ten weekly repos are not models or frameworks — they are skills, studios, and canvases that give existing agents new output surfaces: pixel art, cinematic websites, mini-games, design canvases. The implication is clear: the bottleneck has moved from "can the agent reason" to "can the agent produce something a user would actually ship." Meanwhile, the 30-day chart is dominated by the Skydive-alternative race — <code>freefall</code> crossed 47K stars in two weeks, confirming that open-source computer-use agents are the most-wanted category of Q4. If you are building agent infrastructure heading into 2027, the market signal is: stop building another chat wrapper and start building output-quality tooling.</p>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <span class="pill">Last 7 days</span>
+  </div>
+  <div class="repo-list">
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank top3">1</span>
+          <span class="repo-name"><a href="https://github.com/DeadInternetStudios/wet-pixels" target="_blank" rel="noopener">DeadInternetStudios/wet-pixels</a><span class="lang-tag">Python</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>2,391</span>
+      </div>
+      <div class="repo-desc">AI agent skill and Python toolkit for pixel art with real-time 3D lighting and weather effects in Godot.</div>
+      <div class="repo-analysis">Signals that agent skills are becoming vertical creative tools, not just code helpers.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank top3">2</span>
+          <span class="repo-name"><a href="https://github.com/andrew-babo/gflow4ai" target="_blank" rel="noopener">andrew-babo/gflow4ai</a><span class="lang-tag">TypeScript</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>2,130</span>
+      </div>
+      <div class="repo-desc">Open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos through your own Google Flow accounts.</div>
+      <div class="repo-analysis">Bridges the gap between agent orchestration and media generation.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank top3">3</span>
+          <span class="repo-name"><a href="https://github.com/AliSharjeell/BUADive" target="_blank" rel="noopener">AliSharjeell/BUADive</a><span class="lang-tag">Rust</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>1,325</span>
+      </div>
+      <div class="repo-desc">Ultra-fast computer-use agent built in Rust with voice control. Speak while it works; change your mind mid-task.</div>
+      <div class="repo-analysis">The Rust rewrite trend reaches desktop automation.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">4</span>
+          <span class="repo-name"><a href="https://github.com/colombo-77/Trapman" target="_blank" rel="noopener">colombo-77/Trapman</a><span class="lang-tag">JavaScript</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>906</span>
+      </div>
+      <div class="repo-desc">Endless honeypot maze that traps AI attack agents in an infinite tarpit.</div>
+      <div class="repo-analysis">A defensive cybersecurity tool purpose-built for the agentic threat model.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">5</span>
+          <span class="repo-name"><a href="https://github.com/Motionsites-AI/cinematic-scroll" target="_blank" rel="noopener">Motionsites-AI/cinematic-scroll</a><span class="lang-tag">JavaScript</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>611</span>
+      </div>
+      <div class="repo-desc">Agent skill for building cinematic scrollytelling websites. Ten scroll designs with build prompts for Claude Code, Codex, and Cursor.</div>
+      <div class="repo-analysis">The "agent skill as creative template" pattern keeps growing.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">6</span>
+          <span class="repo-name"><a href="https://github.com/paipiange2/easygame" target="_blank" rel="noopener">paipiange2/easygame</a><span class="lang-tag">JavaScript</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>537</span>
+      </div>
+      <div class="repo-desc">Visual workstation and one-click publisher for AI-generated mini-games across 17 platforms including Douyin, Bilibili, Roblox, and YouTube Playables.</div>
+      <div class="repo-analysis">Distribution tooling for AI-generated content — the "last mile" problem getting solved.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">7</span>
+          <span class="repo-name"><a href="https://github.com/abedelez/assemblium" target="_blank" rel="noopener">abedelez/assemblium</a><span class="lang-tag">Assembly</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>457</span>
+      </div>
+      <div class="repo-desc">Full web browser and AI-agent browser in under 1 MB of pure x86-64 NASM assembly. Post-quantum TLS, HTTP/3, MCP, WebGPU JIT.</div>
+      <div class="repo-analysis">Ambitious claim — worth watching whether it delivers on the zero-dependency promise.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">8</span>
+          <span class="repo-name"><a href="https://github.com/alesha-pro/Tundra" target="_blank" rel="noopener">alesha-pro/Tundra</a><span class="lang-tag">C++</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>457</span>
+      </div>
+      <div class="repo-desc">Ampere-first LLM inference engine. GGUF support, MoE, VLM inference targeting RTX 3090-era GPUs.</div>
+      <div class="repo-analysis">Local inference for the hardware most people actually own.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">9</span>
+          <span class="repo-name"><a href="https://github.com/anomalyco/bleed" target="_blank" rel="noopener">anomalyco/bleed</a><span class="lang-tag">WebGPU</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>448</span>
+      </div>
+      <div class="repo-desc">Browser-based design tool with layout, photo editing, live shaders, and code on one canvas. Built for both people and agents, free and no account required.</div>
+      <div class="repo-analysis">The "tool that works for humans and agents equally" pattern gains another entry.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">10</span>
+          <span class="repo-name"><a href="https://github.com/MengTo/fil" target="_blank" rel="noopener">MengTo/fil</a><span class="lang-tag">JavaScript</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>344</span>
+      </div>
+      <div class="repo-desc">Local canvas for making images, video, 3D, code, and audio with AI models using your own API keys.</div>
+      <div class="repo-analysis">A unified creative workstation that keeps everything on your machine.</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 5</h2>
+    <span class="pill">Last 30 days</span>
+  </div>
+  <div class="repo-list">
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank top3">1</span>
+          <span class="repo-name"><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">walidboulanouar/freefall</a><span class="lang-tag">Python</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>47,837</span>
+      </div>
+      <div class="repo-desc">The leading open-source Skydive alternative. Voice-driven screen agent for macOS that works with any model. Two weeks old and already the most-starred AI repo of the month.</div>
+      <div class="repo-analysis">Confirms open-source computer-use agents are the most-wanted category of Q4.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank top3">2</span>
+          <span class="repo-name"><a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">wrong-nebula/sculta</a><span class="lang-tag">Rust</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>42,650</span>
+      </div>
+      <div class="repo-desc">A 1.2 MB pure-Rust 3D modeling engine for AI agents. B-rep modeling, CLI, and MCP server as an independent alternative to headless Blender.</div>
+      <div class="repo-analysis">The kind of infrastructure agents need to do real CAD work.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank top3">3</span>
+          <span class="repo-name"><a href="https://github.com/51bodila/all-uncensored-ai" target="_blank" rel="noopener">51bodila/all-uncensored-ai</a><span class="lang-tag">Python</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>9,902</span>
+      </div>
+      <div class="repo-desc">One command checks your device, picks the best-ranked uncensored model, and installs it in Ollama. Free, offline, private.</div>
+      <div class="repo-analysis">The demand for local unrestricted models continues to grow.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">4</span>
+          <span class="repo-name"><a href="https://github.com/yetone/alma" target="_blank" rel="noopener">yetone/alma</a><span class="lang-tag">Go</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>8,318</span>
+      </div>
+      <div class="repo-desc">AI agent harness and GUI client for macOS, Windows, Linux, iPhone, and Android.</div>
+      <div class="repo-analysis">A cross-platform bet on the agent-as-app pattern.</div>
+    </div>
+
+    <div class="repo-card">
+      <div class="repo-top">
+        <div style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <span class="rank">5</span>
+          <span class="repo-name"><a href="https://github.com/future-agi/omega" target="_blank" rel="noopener">future-agi/omega</a><span class="lang-tag">TypeScript</span></span>
+        </div>
+        <span class="stars"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>8,167</span>
+      </div>
+      <div class="repo-desc">Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams. Apache-2.0, MCP integration.</div>
+      <div class="repo-analysis">The "agents that run for days" niche finds its Apache-licensed contender.</div>
+    </div>
+  </div>
+
+  <footer>
+    Generated by the Trending GitHub Repos routine — 2026-12-31 UTC
+  </footer>
+</div>
+</body>
+</html>
