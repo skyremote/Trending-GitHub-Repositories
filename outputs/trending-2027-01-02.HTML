@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending AI Repos — 2027-01-02</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-subtle: #1f6feb22;
+    --star: #e3b341;
+    --badge-7d: #238636;
+    --badge-30d: #8957e5;
+    --gradient-start: #58a6ff;
+    --gradient-end: #bc8cff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.25rem;
+  }
+  header .date {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .editors-take {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .editors-take::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    border-radius: 12px 12px 0 0;
+  }
+  .editors-take h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .editors-take p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .section-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .badge-7d { background: var(--badge-7d); }
+  .badge-30d { background: var(--badge-30d); }
+  .repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.15s, background 0.15s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .repo-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .repo-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .repo-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .repo-rank {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    min-width: 1.5em;
+  }
+  .repo-stars {
+    font-size: 0.85rem;
+    color: var(--star);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .repo-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    .container { padding: 1.25rem 1rem; }
+    header h1 { font-size: 1.5rem; }
+    .repo-top { flex-direction: column; gap: 0.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Trending AI Repos</h1>
+    <div class="date">2027-01-02 &middot; Daily Brief</div>
+  </header>
+
+  <div class="editors-take">
+    <h2>Editor's Take</h2>
+    <p>The week between years was dominated by a single theme: voice-and-screen agents that watch your desktop and click for you. Freefall alone pulled nearly 49k stars in under three weeks, and DeskDive, VoiceDive, and Skyfall are all chasing the same interaction model from different angles. The pattern is clear — the market decided that typing prompts into a terminal is a transitional step, and the next interface is talking to an agent that can see your screen. Separately, the "skill as product" wave that started in late 2026 has matured: this week's new entries include a dashboard de-slopping skill, a game-mechanics skill, and an image-grep utility purpose-built for agent pipelines. If you are building agent tools that don't ship as installable skills, you are already behind on distribution.</p>
+  </div>
+
+  <div class="section-header">
+    <h2>Top 10</h2>
+    <span class="badge badge-7d">Last 7 days</span>
+  </div>
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/DeadInternetStudios/wet-pixels" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">1.</span> <span class="repo-name">DeadInternetStudios/wet-pixels</span></span>
+        <span class="repo-stars">&#9733; 5,399</span>
+      </div>
+      <div class="repo-desc">AI agent skill and Python toolkit for pixel art with dynamic lighting. Works across game engines with real-time 3D lighting.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/colombo-77/Trapman" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">2.</span> <span class="repo-name">colombo-77/Trapman</span></span>
+        <span class="repo-stars">&#9733; 2,564</span>
+      </div>
+      <div class="repo-desc">Endless procedural honeypot maze designed to trap and study AI attack agents. Useful for adversarial AI security research.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/andrew-babo/gflow4ai" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">3.</span> <span class="repo-name">andrew-babo/gflow4ai</span></span>
+        <span class="repo-stars">&#9733; 2,179</span>
+      </div>
+      <div class="repo-desc">Free Windows studio that orchestrates Claude, ChatGPT, Cursor, or any MCP-compatible agent through a visual flow editor.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/anomalyco/bleed" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">4.</span> <span class="repo-name">anomalyco/bleed</span></span>
+        <span class="repo-stars">&#9733; 2,163</span>
+      </div>
+      <div class="repo-desc">Browser-based design tool combining layout, photo editing, live shaders, and code on one canvas, built for people working with AI.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/yasirnoori/unslop-dashboard" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">5.</span> <span class="repo-name">yasirnoori/unslop-dashboard</span></span>
+        <span class="repo-stars">&#9733; 1,298</span>
+      </div>
+      <div class="repo-desc">A Claude skill that takes a vibecoded dashboard and refactors it into something that looks intentionally designed.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/toyxyz/Anime-Character-AI-Guide" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">6.</span> <span class="repo-name">toyxyz/Anime-Character-AI-Guide</span></span>
+        <span class="repo-stars">&#9733; 848</span>
+      </div>
+      <div class="repo-desc">3D anime character modelling guide and Face Lab fitting toolkit for AI agent workflows.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/luisMDev/game-mechanics-skill" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">7.</span> <span class="repo-name">luisMDev/game-mechanics-skill</span></span>
+        <span class="repo-stars">&#9733; 679</span>
+      </div>
+      <div class="repo-desc">Claude Code skill packaging 20 proven game design mechanics, transcribed from a game designer's post.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/abedelez/assemblium" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">8.</span> <span class="repo-name">abedelez/assemblium</span></span>
+        <span class="repo-stars">&#9733; 601</span>
+      </div>
+      <div class="repo-desc">Full modern web browser and AI-agent browser in under 1 MB of pure x86-64 NASM assembly. Zero libc, zero external libs.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/KinGao294/voicedive" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">9.</span> <span class="repo-name">KinGao294/voicedive</span></span>
+        <span class="repo-stars">&#9733; 473</span>
+      </div>
+      <div class="repo-desc">Open-source OpenAI SkyDive alternative (~2 MB pure Swift) for voice-driven Mac control of AI agents and local apps.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/sunmodza/picgrep" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">10.</span> <span class="repo-name">sunmodza/picgrep</span></span>
+        <span class="repo-stars">&#9733; 438</span>
+      </div>
+      <div class="repo-desc">Grep for local images in Rust — search by objects, layout, OCR, and CLIP embeddings, built for terminal and AI agent use.</div>
+    </a>
+
+  </div>
+
+  <div class="section-header">
+    <h2>Top 5</h2>
+    <span class="badge badge-30d">Last 30 days</span>
+  </div>
+  <div class="repo-list">
+
+    <a class="repo-card" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">1.</span> <span class="repo-name">walidboulanouar/freefall</span></span>
+        <span class="repo-stars">&#9733; 48,819</span>
+      </div>
+      <div class="repo-desc">The leading open-source voice + screen agent for macOS. Talk to it, it clicks. Works with any model. The repo that defined the "desktop agent" category this month.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">2.</span> <span class="repo-name">the-shop/mitnc</span></span>
+        <span class="repo-stars">&#9733; 26,812</span>
+      </div>
+      <div class="repo-desc">MIT + No Capture License (MITNC-1.1): MIT-style permissive license that excludes organizations imposing asymmetric AI restrictions. Reshaping how new AI projects choose their license.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">3.</span> <span class="repo-name">HKUDS/Game-Anything</span></span>
+        <span class="repo-stars">&#9733; 10,308</span>
+      </div>
+      <div class="repo-desc">Play games to learn anything. An AI-powered educational gaming framework from HKU that turns any subject into interactive gameplay.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/future-agi/omega" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">4.</span> <span class="repo-name">future-agi/omega</span></span>
+        <span class="repo-stars">&#9733; 8,634</span>
+      </div>
+      <div class="repo-desc">Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams. Apache-2.0 licensed.</div>
+    </a>
+
+    <a class="repo-card" href="https://github.com/yetone/alma" target="_blank" rel="noopener">
+      <div class="repo-top">
+        <span><span class="repo-rank">5.</span> <span class="repo-name">yetone/alma</span></span>
+        <span class="repo-stars">&#9733; 8,623</span>
+      </div>
+      <div class="repo-desc">AI agent harness and GUI client for herdr, available on macOS, Windows, Linux, iPhone, and Android. The cross-platform play in a field dominated by macOS-only tools.</div>
+    </a>
+
+  </div>
+
+  <footer>
+    Generated by the Trending GitHub Repos routine &middot; Data sourced from the GitHub Search API on 2027-01-02
+  </footer>
+</div>
+</body>
+</html>
